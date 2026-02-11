@@ -24,21 +24,21 @@ import {
 import { cn } from "@/lib/utils";
 
 /** Local images (no hotlinking) */
-import catIct from "@/assets/images/category-ict.jpg";
-import catBusiness from "@/assets/images/category-business.jpg";
-import catAccounting from "@/assets/images/category-accounting.jpg";
-import catSocial from "@/assets/images/category-social.jpg";
-import griBanner from "@/assets/images/banner-gri.jpg";
-import textureWave from "@/assets/images/texture-wave.jpg";
-import avatar1 from "@/assets/images/avatar-01.jpg";
-import avatar2 from "@/assets/images/avatar-02.jpg";
-import avatar3 from "@/assets/images/avatar-03.jpg";
+import heroAccounting from "@/assets/images/hero-accounting.png";
+import heroIct from "@/assets/images/hero-ict.png";
+import heroBusiness from "@/assets/images/hero-business.png";
+import heroSocial from "@/assets/images/hero-social.png";
+import griBanner from "@/assets/images/banner-gri.png";
+import textureWave from "@/assets/images/texture-wave.png";
+import avatar1 from "@/assets/images/avatar-01.png";
+import avatar2 from "@/assets/images/avatar-02.png";
+import avatar3 from "@/assets/images/avatar-03.png";
 
 const localCategoryImage: Record<string, string> = {
-  ict: catIct,
-  business: catBusiness,
-  accounting: catAccounting,
-  "social-science": catSocial,
+  ict: heroIct,
+  business: heroBusiness,
+  accounting: heroAccounting,
+  "social-science": heroSocial,
 };
 
 const localAvatars = [avatar1, avatar2, avatar3];
@@ -182,7 +182,7 @@ export default function Home() {
                 .slice(0, 8)
                 .map((c, idx) => {
                   const key = (c.key ?? "").toLowerCase();
-                  const img = localCategoryImage[key] ?? catBusiness;
+                  const img = localCategoryImage[key] ?? heroBusiness;
                   const badges = safeIntakeBadges(c.badges);
                   return (
                     <Reveal key={c.id} delayMs={80 + idx * 70} data-testid={`category-reveal-${idx}`}>

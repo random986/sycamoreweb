@@ -10,9 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Quote, ArrowRight } from "lucide-react";
 
-import avatar1 from "@/assets/images/avatar-01.jpg";
-import avatar2 from "@/assets/images/avatar-02.jpg";
-import avatar3 from "@/assets/images/avatar-03.jpg";
+import avatar1 from "@/assets/images/avatar-01.png";
+import avatar2 from "@/assets/images/avatar-02.png";
+import avatar3 from "@/assets/images/avatar-03.png";
 
 const localAvatars = [avatar1, avatar2, avatar3];
 

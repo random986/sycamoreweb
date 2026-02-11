@@ -10,21 +10,21 @@ import type { HomeContentResponse } from "@shared/routes";
  * We do NOT hotlink images. This maps backend imageKey -> local bundled assets.
  * If backend keys differ, we fall back to a tasteful abstract texture.
  */
-import heroIct from "@/assets/images/hero-ict.jpg";
-import heroBusiness from "@/assets/images/hero-business.jpg";
-import heroAccounting from "@/assets/images/hero-accounting.jpg";
-import heroClassroom from "@/assets/images/hero-classroom.jpg";
-import textureMesh from "@/assets/images/texture-mesh.jpg";
+import heroIct from "@/assets/images/hero-ict.png";
+import heroBusiness from "@/assets/images/hero-business.png";
+import heroAccounting from "@/assets/images/hero-accounting.png";
+import heroSocial from "@/assets/images/hero-social.png";
+import textureWave from "@/assets/images/texture-wave.png";
 
 const imageMap: Record<string, string> = {
   "hero-ict": heroIct,
   "hero-business": heroBusiness,
   "hero-accounting": heroAccounting,
-  "hero-classroom": heroClassroom,
+  "hero-social": heroSocial,
 };
 
 function pickHeroImage(key: string) {
-  return imageMap[key] ?? textureMesh;
+  return imageMap[key] ?? textureWave;
 }
 
 export function HeroSlider({ data }: { data: HomeContentResponse }) {

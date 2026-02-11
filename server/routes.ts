@@ -12,42 +12,42 @@ async function seedDatabase() {
   await storage.createSiteImage({
     key: "hero-accounting",
     alt: "Professional working on laptop",
-    url: "/assets/hero-accounting.jpg",
+    url: "/assets/hero-accounting.png",
   });
   await storage.createSiteImage({
     key: "hero-ict",
     alt: "Students learning technology",
-    url: "/assets/hero-ict.jpg",
+    url: "/assets/hero-ict.png",
   });
   await storage.createSiteImage({
     key: "hero-business",
     alt: "Business training session",
-    url: "/assets/hero-business.jpg",
+    url: "/assets/hero-business.png",
   });
   await storage.createSiteImage({
     key: "hero-social",
     alt: "Governance and compliance discussion",
-    url: "/assets/hero-social.jpg",
+    url: "/assets/hero-social.png",
   });
   await storage.createSiteImage({
     key: "banner-gri",
     alt: "Sustainability reporting training",
-    url: "/assets/banner-gri.jpg",
+    url: "/assets/banner-gri.png",
   });
   await storage.createSiteImage({
     key: "avatar-alumni-1",
     alt: "Alumni portrait",
-    url: "/assets/avatar-alumni-1.jpg",
+    url: "/assets/avatar-alumni-1.png",
   });
   await storage.createSiteImage({
     key: "avatar-alumni-2",
     alt: "Alumni portrait",
-    url: "/assets/avatar-alumni-2.jpg",
+    url: "/assets/avatar-alumni-2.png",
   });
   await storage.createSiteImage({
     key: "avatar-alumni-3",
     alt: "Alumni portrait",
-    url: "/assets/avatar-alumni-3.jpg",
+    url: "/assets/avatar-alumni-3.png",
   });
 
   // Slides
