@@ -12,13 +12,13 @@ export default function Students() {
   return (
     <div className="min-h-screen" data-testid="page-students">
       <Seo
-        title="Students — SGB Institute"
+        title="Students — Sycamore Development Institute"
         description="Student resources: onboarding, schedules, support, and progress tracking (UI placeholder)."
         path="/students"
       />
       <SiteHeader />
 
-      <main className="container-pro py-14">
+      <main className="container-pro pt-24 pb-14 border-t border-gray-100">
         <Reveal data-testid="students-hero">
           <SectionHeading
             eyebrow="Students"

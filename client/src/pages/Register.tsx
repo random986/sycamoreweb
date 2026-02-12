@@ -18,7 +18,7 @@ export default function Register() {
   return (
     <div className="min-h-screen" data-testid="page-register">
       <Seo
-        title="Register / Apply — SGB Institute"
+        title="Register / Apply — Sycamore Development Institute"
         description="Apply for upcoming intakes. Share your interests and we’ll guide you to the best program."
         path="/register"
       />

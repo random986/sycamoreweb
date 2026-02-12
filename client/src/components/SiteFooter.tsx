@@ -6,136 +6,110 @@ import { ArrowRight, MapPin, Mail, Phone } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden" data-testid="site-footer">
-      <div className="absolute inset-0 bg-[radial-gradient(900px_500px_at_15%_20%,hsl(var(--accent)/0.18),transparent_60%),radial-gradient(800px_500px_at_85%_30%,hsl(var(--primary)/0.14),transparent_55%)]" />
-      <div className="container-pro relative py-14">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <BrandMark />
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-md" data-testid="footer-blurb">
-              SGB Institute delivers rigorous, career-aligned training across ICT, Business, Accounting, and Social Sciences—
-              designed for working professionals and ambitious graduates.
-            </p>
-
-            <div className="mt-6 grid gap-2 text-sm" data-testid="footer-contact">
-              <div className="inline-flex items-center gap-2 text-muted-foreground">
-                <MapPin className="h-4 w-4 text-accent" />
-                Nairobi, Kenya
-              </div>
-              <div className="inline-flex items-center gap-2 text-muted-foreground">
-                <Mail className="h-4 w-4 text-accent" />
-                admissions@sgb.ac.ke
-              </div>
-              <div className="inline-flex items-center gap-2 text-muted-foreground">
-                <Phone className="h-4 w-4 text-accent" />
-                +254 (0) 700 000 000
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8" data-testid="footer-links">
-            <div>
-              <div className="font-display font-bold text-sm">Academics</div>
-              <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
-                <Link href="/courses" className="hover:text-foreground transition" data-testid="footer-courses">
-                  Courses
-                </Link>
-                <Link href="/trainings" className="hover:text-foreground transition" data-testid="footer-trainings">
-                  Trainings
-                </Link>
-                <Link href="/students" className="hover:text-foreground transition" data-testid="footer-students">
-                  Students
-                </Link>
-                <Link href="/faqs" className="hover:text-foreground transition" data-testid="footer-faqs">
-                  FAQs
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <div className="font-display font-bold text-sm">Institute</div>
-              <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
-                <Link href="/about" className="hover:text-foreground transition" data-testid="footer-about">
-                  About Us
-                </Link>
-                <Link href="/sgb-africa" className="hover:text-foreground transition" data-testid="footer-africa">
-                  SGB & Co. Africa
-                </Link>
-                <Link href="/blog" className="hover:text-foreground transition" data-testid="footer-blog">
-                  Blog
-                </Link>
-                <Link href="/contact" className="hover:text-foreground transition" data-testid="footer-contact-link">
-                  Contact
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <div className="font-display font-bold text-sm">Account</div>
-              <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
-                <Link href="/login" className="hover:text-foreground transition" data-testid="footer-login">
-                  Login
-                </Link>
-                <Link href="/register" className="hover:text-foreground transition" data-testid="footer-register">
-                  Register
-                </Link>
-                <Link href="/admin" className="hover:text-foreground transition" data-testid="footer-admin">
-                  Admin
-                </Link>
-              </div>
-            </div>
-          </div>
-
+    <footer className="bg-[#f2f5f7] border-t border-gray-200/50 relative overflow-hidden" data-testid="site-footer">
+      <div className="container-pro relative py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+          {/* Account Column */}
           <div className="lg:col-span-3">
-            <div className="rounded-2xl border border-border/70 bg-card/60 backdrop-blur-xl p-5 shadow-pro" data-testid="footer-newsletter">
-              <div className="font-display font-bold">Admissions updates</div>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Get intake alerts, new course releases, and scholarship news.
-              </p>
-              <div className="mt-4 flex gap-2">
-                <Input
-                  placeholder="Email address"
-                  className="rounded-xl"
-                  data-testid="newsletter-email"
-                />
-                <Button
-                  type="button"
-                  onClick={() => {
-                    // UX: frontend-only sample action
-                    alert("Thanks — you’re subscribed (demo).");
-                  }}
-                  className="rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg shadow-primary/15 hover:shadow-xl transition-all"
-                  data-testid="newsletter-submit"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+            <h4 className="text-[#05553F] font-bold text-sm uppercase tracking-wider mb-8 flex items-center gap-2">
+              <span className="w-6 h-[2px] bg-[#05553F]" />
+              Account
+            </h4>
+            <div className="flex flex-col gap-4 text-sm text-gray-500 font-medium">
+              <Link href="/login" className="hover:text-[#05553F] transition-colors">Login | Register</Link>
+              <Link href="/dashboard" className="hover:text-[#05553F] transition-colors">Dashboard</Link>
+              <Link href="/courses" className="hover:text-[#05553F] transition-colors">My Courses</Link>
+              <Link href="/quizzes" className="hover:text-[#05553F] transition-colors">My Quiz Attempts</Link>
+              <Link href="/news" className="hover:text-[#05553F] transition-colors">News & Updates</Link>
+              <Link href="/manual" className="hover:text-[#05553F] transition-colors">User Manual</Link>
+            </div>
+          </div>
+
+          {/* Company Column */}
+          <div className="lg:col-span-3">
+            <h4 className="text-[#05553F] font-bold text-sm uppercase tracking-wider mb-8 flex items-center gap-2">
+              <span className="w-6 h-[2px] bg-[#05553F]" />
+              Company
+            </h4>
+            <div className="flex flex-col gap-4 text-sm text-gray-500 font-medium">
+              <Link href="/blog" className="hover:text-[#05553F] transition-colors">Blog</Link>
+              <Link href="/faq" className="hover:text-[#05553F] transition-colors">FAQ</Link>
+              <Link href="/tuition" className="hover:text-[#05553F] transition-colors">Tuition Fees</Link>
+              <Link href="/about" className="hover:text-[#05553F] transition-colors">About Us</Link>
+              <Link href="/contact" className="hover:text-[#05553F] transition-colors">Contact Us</Link>
+              <Link href="/testimonials" className="hover:text-[#05553F] transition-colors">Testimonials</Link>
+            </div>
+          </div>
+
+          {/* Contacts Column */}
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h4 className="text-[#05553F] font-bold text-sm uppercase tracking-wider mb-8 flex items-center gap-2">
+              <span className="w-6 h-[2px] bg-[#05553F]" />
+              Contacts
+            </h4>
+            <div className="flex flex-col gap-8">
+              <div className="flex gap-4">
+                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
+                  <Phone size={20} className="text-[#05553F]" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-gray-900 mb-1">Phone:</p>
+                  <p className="text-sm text-gray-600 leading-relaxed">+254 726 441370 | +254 722 977576</p>
+                </div>
               </div>
-              <div className="mt-3 text-xs text-muted-foreground" data-testid="newsletter-disclaimer">
-                By subscribing you agree to receive email communications from SGB Institute.
+
+              <div className="flex gap-4">
+                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
+                  <Mail size={20} className="text-[#05553F]" />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-gray-900 mb-1">Email:</p>
+                  <p className="text-sm text-gray-600 font-medium">info@sycamoredevelopmentinstitute.org</p>
+                </div>
+              </div>
+
+              <div className="flex gap-4">
+                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm border border-gray-100">
+                  <MapPin size={20} className="text-[#05553F]" />
+                </div>
+                <div className="flex flex-col gap-4">
+                  <div>
+                    <p className="text-sm font-bold text-gray-900 mb-1">Address:</p>
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      Bellway Business Park 3rd Floor. Mombasa road, Nairobi
+                    </p>
+                  </div>
+                  <div className="pt-2 border-t border-gray-200/50">
+                    <p className="text-sm text-gray-600 leading-relaxed italic">
+                      Ngong campus located at Ngong Business Arcade, 4th floor
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-border/70 pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-muted-foreground">
-          <div data-testid="footer-copyright">
-            © {new Date().getFullYear()} SGB Institute. All rights reserved.
+        {/* Bottom Bar */}
+        <div className="mt-20 pt-10 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="text-sm text-gray-500 font-medium text-center md:text-left">
+            Copyright © 2026 Sycamore Development Institute of Business and Disaster Management - Built by <a href="https://websites.beexelgraphics.com/" target="_blank" rel="noopener noreferrer" className="text-[#05553F] hover:underline font-bold">Beexel</a>
           </div>
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              className="hover:text-foreground transition"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              data-testid="footer-back-to-top"
-            >
-              Back to top
-            </button>
-            <Link href="/privacy" className="hover:text-foreground transition" data-testid="footer-privacy">
-              Privacy
-            </Link>
-            <Link href="/terms" className="hover:text-foreground transition" data-testid="footer-terms">
-              Terms
-            </Link>
+
+          <div className="flex gap-4">
+            {[
+              { name: "Facebook", icon: "f" },
+              { name: "Twitter", icon: "𝕏" },
+              { name: "LinkedIn", icon: "in" }
+            ].map((social) => (
+              <a
+                key={social.name}
+                href="#"
+                className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-[#05553F] hover:bg-[#05553F] hover:text-white transition-all text-sm font-bold shadow-sm border border-gray-100"
+              >
+                {social.icon}
+              </a>
+            ))}
           </div>
         </div>
       </div>

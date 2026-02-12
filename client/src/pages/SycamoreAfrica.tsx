@@ -8,20 +8,20 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, Globe2, Handshake, Building2 } from "lucide-react";
 
-export default function SgbAfrica() {
+export default function SycamoreAfrica() {
   return (
-    <div className="min-h-screen" data-testid="page-sgb-africa">
+    <div className="min-h-screen" data-testid="page-sycamore-africa">
       <Seo
-        title="SGB & Co. Africa — SGB Institute"
-        description="Regional partnerships, cohort programs, and professional development across Africa (UI placeholder)."
-        path="/sgb-africa"
+        title="Sycamore & Co. Africa — Sycamore Development Institute"
+        description="Regional partnerships, cohort programs, and professional development across Africa."
+        path="/sycamore-africa"
       />
       <SiteHeader />
 
-      <main className="container-pro py-14">
+      <main className="container-pro pt-24 pb-14 border-t border-gray-100">
         <Reveal data-testid="africa-hero">
           <SectionHeading
-            eyebrow="SGB & Co. Africa"
+            eyebrow="Sycamore & Co. Africa"
             title="Regional partnerships, delivered with precision."
             description="This page is a premium placeholder to match the site structure. Plug in real content when available."
             data-testid="africa-heading"

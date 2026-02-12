@@ -25,7 +25,7 @@ export function SectionHeading(props: {
           {eyebrow}
         </div>
       )}
-      <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight" data-testid={`${testId}-title`}>
+      <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight" data-testid={`${testId}-title`}>
         {title}
       </h2>
       {description && (

@@ -34,13 +34,13 @@ export default function Courses() {
   return (
     <div className="min-h-screen" data-testid="page-courses">
       <Seo
-        title="Courses — SGB Institute"
-        description="Browse SGB Institute courses by school/group, view details, and register for upcoming intakes."
+        title="Courses — Sycamore Development Institute"
+        description="Browse Sycamore Development Institute courses by school/group, view details, and register for upcoming intakes."
         path="/courses"
       />
       <SiteHeader />
 
-      <main className="container-pro py-14">
+      <main className="container-pro pt-24 pb-14 border-t border-gray-100">
         <Reveal data-testid="courses-hero">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <SectionHeading
@@ -147,13 +147,15 @@ export default function Courses() {
                               <Link href={c.viewHref}>View</Link>
                             </Button>
                             <Button
-                              asChild
                               className="rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-pro hover:shadow-pro-md transition-all"
                               data-testid={`courses-course-register-${gi}-${ci}`}
+                              onClick={() => {
+                                const message = `Hi! I'm interested in enrolling for the ${c.title} course. Please provide me with more information.`;
+                                const whatsappUrl = `https://wa.me/254726441370?text=${encodeURIComponent(message)}`;
+                                window.open(whatsappUrl, '_blank');
+                              }}
                             >
-                              <Link href={c.registerHref}>
-                                Register <ArrowRight className="ml-2 h-4 w-4" />
-                              </Link>
+                              Register <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
                           </div>
                         </div>

@@ -25,13 +25,13 @@ export default function Trainings() {
   return (
     <div className="min-h-screen" data-testid="page-trainings">
       <Seo
-        title="Trainings — SGB Institute"
+        title="Trainings — Sycamore Development Institute"
         description="Short, focused training programs for working professionals — sustainability, leadership, compliance, and more."
         path="/trainings"
       />
       <SiteHeader />
 
-      <main className="container-pro py-14">
+      <main className="container-pro pt-24 pb-14 border-t border-gray-100">
         <Reveal data-testid="trainings-hero">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
             <SectionHeading
@@ -89,7 +89,7 @@ export default function Trainings() {
                   <Card className="rounded-3xl border-border/70 bg-card/60 backdrop-blur-xl p-6 shadow-pro hover:shadow-pro-md transition-all duration-300">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <div className="font-display text-lg font-extrabold" data-testid={`training-title-${idx}`}>
+                        <div className="font-display text-lg font-extrabold hover:text-[#FD002A] transition-colors" data-testid={`training-title-${idx}`}>
                           {t.label}
                         </div>
                         <p className="mt-2 text-sm text-muted-foreground leading-relaxed line-clamp-4" data-testid={`training-desc-${idx}`}>

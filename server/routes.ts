@@ -5,485 +5,510 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 
 async function seedDatabase() {
-  const slides = await storage.getHomeSlides();
-  if (slides.length > 0) return;
-
   // Images
-  await storage.createSiteImage({
-    key: "hero-accounting",
-    alt: "Professional working on laptop",
-    url: "/assets/hero-accounting.png",
-  });
-  await storage.createSiteImage({
-    key: "hero-ict",
-    alt: "Students learning technology",
-    url: "/assets/hero-ict.png",
-  });
-  await storage.createSiteImage({
-    key: "hero-business",
-    alt: "Business training session",
-    url: "/assets/hero-business.png",
-  });
-  await storage.createSiteImage({
-    key: "hero-social",
-    alt: "Governance and compliance discussion",
-    url: "/assets/hero-social.png",
-  });
-  await storage.createSiteImage({
-    key: "banner-gri",
-    alt: "Sustainability reporting training",
-    url: "/assets/banner-gri.png",
-  });
-  await storage.createSiteImage({
-    key: "avatar-alumni-1",
-    alt: "Alumni portrait",
-    url: "/assets/avatar-alumni-1.png",
-  });
-  await storage.createSiteImage({
-    key: "avatar-alumni-2",
-    alt: "Alumni portrait",
-    url: "/assets/avatar-alumni-2.png",
-  });
-  await storage.createSiteImage({
-    key: "avatar-alumni-3",
-    alt: "Alumni portrait",
-    url: "/assets/avatar-alumni-3.png",
-  });
+  const existingImages = await storage.getSiteImages();
+  if (existingImages.length === 0) {
+    await storage.createSiteImage({
+      key: "hero-accounting",
+      alt: "Professional working on laptop",
+      url: "/assets/hero-accounting.png",
+    });
+    await storage.createSiteImage({
+      key: "hero-ict",
+      alt: "Students learning technology",
+      url: "/assets/hero-ict.png",
+    });
+    await storage.createSiteImage({
+      key: "hero-business",
+      alt: "Business training session",
+      url: "/assets/hero-business.png",
+    });
+    await storage.createSiteImage({
+      key: "hero-social",
+      alt: "Governance and compliance discussion",
+      url: "/assets/hero-social.png",
+    });
+    await storage.createSiteImage({
+      key: "banner-gri",
+      alt: "Sustainability reporting training",
+      url: "/assets/banner-gri.png",
+    });
+    await storage.createSiteImage({
+      key: "avatar-alumni-1",
+      alt: "Alumni portrait",
+      url: "/assets/avatar-alumni-1.png",
+    });
+    await storage.createSiteImage({
+      key: "avatar-alumni-2",
+      alt: "Alumni portrait",
+      url: "/assets/avatar-alumni-2.png",
+    });
+    await storage.createSiteImage({
+      key: "avatar-alumni-3",
+      alt: "Alumni portrait",
+      url: "/assets/avatar-alumni-3.png",
+    });
+  }
 
   // Slides
-  await storage.createHomeSlide({
-    order: 1,
-    eyebrow: "INTAKE ONGOING",
-    title: "School of Accounting & Finance",
-    subtitle:
-      "Gain the skills and knowledge you need to excel in your accounting and finance career. Enroll now for online classes.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-accounting",
-    active: true,
-  });
-  await storage.createHomeSlide({
-    order: 2,
-    eyebrow: "INTAKE ONGOING",
-    title: "School of ICT",
-    subtitle:
-      "Empowering the next generation of tech innovators with cutting-edge ICT education. Join us and develop your skills.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-ict",
-    active: true,
-  });
-  await storage.createHomeSlide({
-    order: 3,
-    eyebrow: "INTAKE ONGOING",
-    title: "School of Business",
-    subtitle:
-      "Equip yourself with the skills and knowledge needed to excel in today’s dynamic business environment.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-business",
-    active: true,
-  });
-  await storage.createHomeSlide({
-    order: 4,
-    eyebrow: "INTAKE ONGOING",
-    title: "School of Social Science",
-    subtitle:
-      "Pave the way to your success and professional excellence with governance and compliance programs.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-social",
-    active: true,
-  });
+  const existingSlides = await storage.getHomeSlides();
+  if (existingSlides.length === 0) {
+    await storage.createHomeSlide({
+      order: 1,
+      eyebrow: "INTAKE ONGOING",
+      title: "School of Accounting & Finance",
+      subtitle:
+        "Gain the skills and knowledge you need to excel in your accounting and finance career. Enroll now for online classes.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-accounting",
+      active: true,
+    });
+    await storage.createHomeSlide({
+      order: 2,
+      eyebrow: "INTAKE ONGOING",
+      title: "School of ICT",
+      subtitle:
+        "Empowering the next generation of tech innovators with cutting-edge ICT education. Join us and develop your skills.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-ict",
+      active: true,
+    });
+    await storage.createHomeSlide({
+      order: 3,
+      eyebrow: "INTAKE ONGOING",
+      title: "School of Business",
+      subtitle:
+        "Equip yourself with the skills and knowledge needed to excel in today’s dynamic business environment.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-business",
+      active: true,
+    });
+    await storage.createHomeSlide({
+      order: 4,
+      eyebrow: "INTAKE ONGOING",
+      title: "School of Social Science",
+      subtitle:
+        "Pave the way to your success and professional excellence with governance and compliance programs.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-social",
+      active: true,
+    });
+  }
 
   // Highlights
-  await storage.createHighlight({
-    order: 1,
-    title: "10% Discount Off Tuition Fee",
-    description: "Valid for a limited time. Secure your slot during the current intake.",
-    ctaLabel: "APPLY NOW",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    theme: "primary",
-  });
-  await storage.createHighlight({
-    order: 2,
-    title: "Early Bird Discount",
-    description:
-      "Enjoy discounted tuition when you register early for upcoming cohorts.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    theme: "accent",
-  });
+  const existingHighlights = await storage.getHighlights();
+  if (existingHighlights.length === 0) {
+    await storage.createHighlight({
+      order: 1,
+      title: "10% Discount Off Tuition Fee",
+      description: "Valid for a limited time. Secure your slot during the current intake.",
+      ctaLabel: "APPLY NOW",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      theme: "primary",
+    });
+    await storage.createHighlight({
+      order: 2,
+      title: "Early Bird Discount",
+      description:
+        "Enjoy discounted tuition when you register early for upcoming cohorts.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      theme: "accent",
+    });
+  }
 
   // Categories (Schools)
-  await storage.createCategory({
-    order: 1,
-    key: "ict",
-    label: "School of ICT",
-    description:
-      "Develop in-demand digital skills through practical, industry-aligned ICT courses.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-ict",
-    badges: ["ICDL", "CISSE", "DDMA", "DCNSA", "and more"],
-  });
-  await storage.createCategory({
-    order: 2,
-    key: "business",
-    label: "School of Business",
-    description:
-      "Advance your career with professional business qualifications and short courses.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-business",
-    badges: ["CS", "CQP", "APS-K", "CPSP-K", "CHRP"],
-  });
-  await storage.createCategory({
-    order: 3,
-    key: "accounting-finance",
-    label: "School of Accounting & Finance",
-    description:
-      "Build confidence in accounting, finance, and investment analysis with flexible online learning.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-accounting",
-    badges: ["CFFE", "CCP", "CPA", "CIFA", "CISI"],
-  });
-  await storage.createCategory({
-    order: 4,
-    key: "social-science",
-    label: "School of Social Science",
-    description:
-      "Strengthen governance, ethics, and compliance expertise for modern organizations.",
-    ctaLabel: "REGISTER",
-    ctaHref: "https://sgb.ac.ke/registration-today/",
-    imageKey: "hero-social",
-    badges: ["DCG"],
-  });
+  const existingCategories = await storage.getCategories();
+  if (existingCategories.length === 0) {
+    await storage.createCategory({
+      order: 1,
+      key: "ict",
+      label: "School of ICT",
+      description:
+        "Develop in-demand digital skills through practical, industry-aligned ICT courses.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-ict",
+      badges: ["ICDL", "CISSE", "DDMA", "DCNSA", "and more"],
+    });
+    await storage.createCategory({
+      order: 2,
+      key: "business",
+      label: "School of Business",
+      description:
+        "Advance your career with professional business qualifications and short courses.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-business",
+      badges: ["CS", "CQP", "APS-K", "CPSP-K", "CHRP"],
+    });
+    await storage.createCategory({
+      order: 3,
+      key: "accounting-finance",
+      label: "School of Accounting & Finance",
+      description:
+        "Build confidence in accounting, finance, and investment analysis with flexible online learning.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-accounting",
+      badges: ["CFFE", "CCP", "CPA", "CIFA", "CISI"],
+    });
+    await storage.createCategory({
+      order: 4,
+      key: "social-science",
+      label: "School of Social Science",
+      description:
+        "Strengthen governance, ethics, and compliance expertise for modern organizations.",
+      ctaLabel: "REGISTER",
+      ctaHref: "https://sgb.ac.ke/registration-today/",
+      imageKey: "hero-social",
+      badges: ["DCG"],
+    });
+  }
 
-  // GRI training spotlight as a training program
-  await storage.createTrainingProgram({
-    order: 1,
-    key: "gri",
-    label: "Global Reporting Initiative (GRI) Training",
-    description:
-      "Become a Certified Sustainability Professional. Cohorts run on select dates—register to reserve your place.",
-    href: "https://sgb.ac.ke/gri-training/",
-  });
-  await storage.createTrainingProgram({
-    order: 2,
-    key: "nita",
-    label: "NITA Trainings",
-    description: "National Industrial Training Authority (NITA) accredited trainings.",
-    href: "https://sgb.ac.ke/nita-training/",
-  });
-  await storage.createTrainingProgram({
-    order: 3,
-    key: "cpst",
-    label: "Center For Parliamentary Studies And Training (CPST)",
-    description: "Professional development programs for governance and policy.",
-    href: "https://sgb.ac.ke/cpst-training/",
-  });
-  await storage.createTrainingProgram({
-    order: 4,
-    key: "grc",
-    label: "GRC & Data Protection",
-    description: "Governance, risk, compliance and data protection training.",
-    href: "https://sgb.ac.ke/grc-data-protection/",
-  });
+  // Training Programs
+  const existingTrainings = await storage.getTrainingPrograms();
+  if (existingTrainings.length === 0) {
+    // GRI training spotlight as a training program
+    await storage.createTrainingProgram({
+      order: 1,
+      key: "gri",
+      label: "Global Reporting Initiative (GRI) Training",
+      description:
+        "Become a Certified Sustainability Professional. Cohorts run on select dates—register to reserve your place.",
+      href: "https://sgb.ac.ke/gri-training/",
+    });
+    await storage.createTrainingProgram({
+      order: 2,
+      key: "nita",
+      label: "NITA Trainings",
+      description: "National Industrial Training Authority (NITA) accredited trainings.",
+      href: "https://sgb.ac.ke/nita-training/",
+    });
+    await storage.createTrainingProgram({
+      order: 3,
+      key: "cpst",
+      label: "Center For Parliamentary Studies And Training (CPST)",
+      description: "Professional development programs for governance and policy.",
+      href: "https://sgb.ac.ke/cpst-training/",
+    });
+    await storage.createTrainingProgram({
+      order: 4,
+      key: "grc",
+      label: "GRC & Data Protection",
+      description: "Governance, risk, compliance and data protection training.",
+      href: "https://sgb.ac.ke/grc-data-protection/",
+    });
+  }
 
-  // Courses groups
-  await storage.createCourseGroup({
-    order: 1,
-    key: "accounting-finance",
-    label: "School of Accounting and Finance Courses",
-  });
-  await storage.createCourseGroup({
-    order: 2,
-    key: "business",
-    label: "School of Business Courses",
-  });
-  await storage.createCourseGroup({
-    order: 3,
-    key: "ict",
-    label: "School of ICT Courses",
-  });
-  await storage.createCourseGroup({
-    order: 4,
-    key: "social-sciences",
-    label: "School of Social Sciences Courses",
-  });
+  // Course Groups
+  const existingGroups = await storage.getCourseGroups();
+  if (existingGroups.length === 0) {
+    await storage.createCourseGroup({
+      order: 1,
+      key: "accounting-finance",
+      label: "School of Accounting and Finance Courses",
+    });
+    await storage.createCourseGroup({
+      order: 2,
+      key: "business",
+      label: "School of Business Courses",
+    });
+    await storage.createCourseGroup({
+      order: 3,
+      key: "ict",
+      label: "School of ICT Courses",
+    });
+    await storage.createCourseGroup({
+      order: 4,
+      key: "social-sciences",
+      label: "School of Social Sciences Courses",
+    });
+  }
 
   // Courses
-  const register = "https://sgb.ac.ke/registration-today/";
-  await storage.createCourse({
-    order: 1,
-    groupKey: "accounting-finance",
-    code: "CFFE",
-    title: "Certified Forensic Fraud Examiner",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cffe-course/",
-  });
-  await storage.createCourse({
-    order: 2,
-    groupKey: "accounting-finance",
-    code: "CPA",
-    title: "Certified Public Accountants",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cpa/",
-  });
-  await storage.createCourse({
-    order: 3,
-    groupKey: "accounting-finance",
-    code: "CPFM",
-    title: "Certified Public Finance Manager",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cpfm/",
-  });
-  await storage.createCourse({
-    order: 4,
-    groupKey: "accounting-finance",
-    code: "CIFA",
-    title: "Certified Investment & Financial Analysts",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cifa/",
-  });
-  await storage.createCourse({
-    order: 5,
-    groupKey: "accounting-finance",
-    code: "CISI",
-    title: "Chartered Institute for Securities & Investment",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cisi-course/",
-  });
-  await storage.createCourse({
-    order: 6,
-    groupKey: "accounting-finance",
-    code: "FCRM",
-    title: "Fundamentals of Credit Risk Management",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/fcrm/",
-  });
+  const existingCourses = await storage.getCourses();
+  if (existingCourses.length === 0) {
+    const register = "https://sgb.ac.ke/registration-today/";
+    await storage.createCourse({
+      order: 1,
+      groupKey: "accounting-finance",
+      code: "CFFE",
+      title: "Certified Forensic Fraud Examiner",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cffe-course/",
+    });
+    await storage.createCourse({
+      order: 2,
+      groupKey: "accounting-finance",
+      code: "CPA",
+      title: "Certified Public Accountants",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cpa/",
+    });
+    await storage.createCourse({
+      order: 3,
+      groupKey: "accounting-finance",
+      code: "CPFM",
+      title: "Certified Public Finance Manager",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cpfm/",
+    });
+    await storage.createCourse({
+      order: 4,
+      groupKey: "accounting-finance",
+      code: "CIFA",
+      title: "Certified Investment & Financial Analysts",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cifa/",
+    });
+    await storage.createCourse({
+      order: 5,
+      groupKey: "accounting-finance",
+      code: "CISI",
+      title: "Chartered Institute for Securities & Investment",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cisi-course/",
+    });
+    await storage.createCourse({
+      order: 6,
+      groupKey: "accounting-finance",
+      code: "FCRM",
+      title: "Fundamentals of Credit Risk Management",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/fcrm/",
+    });
 
-  await storage.createCourse({
-    order: 1,
-    groupKey: "business",
-    code: "CS",
-    title: "Certified Secretaries",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cs/",
-  });
-  await storage.createCourse({
-    order: 2,
-    groupKey: "business",
-    code: "CQP",
-    title: "Certified Quality Professionals",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cqp/",
-  });
-  await storage.createCourse({
-    order: 3,
-    groupKey: "business",
-    code: "DQM",
-    title: "Diploma in Quality Management",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/dqm/",
-  });
-  await storage.createCourse({
-    order: 4,
-    groupKey: "business",
-    code: "APS-K",
-    title: "Associate in Procurement and Supply of Kenya",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/aps-k/",
-  });
-  await storage.createCourse({
-    order: 5,
-    groupKey: "business",
-    code: "CPSP-K",
-    title: "Certified Procurement & Supply Professional of Kenya",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/cpsp-k/",
-  });
-  await storage.createCourse({
-    order: 6,
-    groupKey: "business",
-    code: "CHRP",
-    title: "Certified Human Resource Professionals",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/chrp/",
-  });
-  await storage.createCourse({
-    order: 7,
-    groupKey: "business",
-    code: "HR",
-    title: "HR Analytics for Human Resource Professionals",
-    registerHref: "https://sgb.ac.ke/hr-analytics/",
-    viewHref: "https://sgb.ac.ke/hr-analytics/",
-  });
-  await storage.createCourse({
-    order: 8,
-    groupKey: "business",
-    code: "HR",
-    title: "HR Analytics for Executives",
-    registerHref: "https://sgb.ac.ke/hr-analytics-course-for-executives/",
-    viewHref: "https://sgb.ac.ke/hr-analytics-course-for-executives/",
-  });
+    await storage.createCourse({
+      order: 1,
+      groupKey: "business",
+      code: "CS",
+      title: "Certified Secretaries",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cs/",
+    });
+    await storage.createCourse({
+      order: 2,
+      groupKey: "business",
+      code: "CQP",
+      title: "Certified Quality Professionals",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cqp/",
+    });
+    await storage.createCourse({
+      order: 3,
+      groupKey: "business",
+      code: "DQM",
+      title: "Diploma in Quality Management",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/dqm/",
+    });
+    await storage.createCourse({
+      order: 4,
+      groupKey: "business",
+      code: "APS-K",
+      title: "Associate in Procurement and Supply of Kenya",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/aps-k/",
+    });
+    await storage.createCourse({
+      order: 5,
+      groupKey: "business",
+      code: "CPSP-K",
+      title: "Certified Procurement & Supply Professional of Kenya",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/cpsp-k/",
+    });
+    await storage.createCourse({
+      order: 6,
+      groupKey: "business",
+      code: "CHRP",
+      title: "Certified Human Resource Professionals",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/chrp/",
+    });
+    await storage.createCourse({
+      order: 7,
+      groupKey: "business",
+      code: "HR",
+      title: "HR Analytics for Human Resource Professionals",
+      registerHref: "https://sgb.ac.ke/hr-analytics/",
+      viewHref: "https://sgb.ac.ke/hr-analytics/",
+    });
+    await storage.createCourse({
+      order: 8,
+      groupKey: "business",
+      code: "HR",
+      title: "HR Analytics for Executives",
+      registerHref: "https://sgb.ac.ke/hr-analytics-course-for-executives/",
+      viewHref: "https://sgb.ac.ke/hr-analytics-course-for-executives/",
+    });
 
-  await storage.createCourse({
-    order: 1,
-    groupKey: "ict",
-    code: "DDMA",
-    title: "Diploma in Data Management and Analytics",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
-  await storage.createCourse({
-    order: 2,
-    groupKey: "ict",
-    code: "ICDL",
-    title: "International Computer Digital Literacy (ICDL) CORE",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
-  await storage.createCourse({
-    order: 3,
-    groupKey: "ict",
-    code: "ICT",
-    title: "End User Professional (Computer Packages)",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
-  await storage.createCourse({
-    order: 4,
-    groupKey: "ict",
-    code: "ICT",
-    title: "Data Analysis",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
-  await storage.createCourse({
-    order: 5,
-    groupKey: "ict",
-    code: "ICT",
-    title: "Web Programming",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
-  await storage.createCourse({
-    order: 6,
-    groupKey: "ict",
-    code: "ICT",
-    title: "Graphic Design",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
-  await storage.createCourse({
-    order: 7,
-    groupKey: "ict",
-    code: "ICT",
-    title: "Software Development",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
-  await storage.createCourse({
-    order: 8,
-    groupKey: "ict",
-    code: "GRC",
-    title: "GRC and Data Protection",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/ict-courses/",
-  });
+    await storage.createCourse({
+      order: 1,
+      groupKey: "ict",
+      code: "DDMA",
+      title: "Diploma in Data Management and Analytics",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
+    await storage.createCourse({
+      order: 2,
+      groupKey: "ict",
+      code: "ICDL",
+      title: "International Computer Digital Literacy (ICDL) CORE",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
+    await storage.createCourse({
+      order: 3,
+      groupKey: "ict",
+      code: "ICT",
+      title: "End User Professional (Computer Packages)",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
+    await storage.createCourse({
+      order: 4,
+      groupKey: "ict",
+      code: "ICT",
+      title: "Data Analysis",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
+    await storage.createCourse({
+      order: 5,
+      groupKey: "ict",
+      code: "ICT",
+      title: "Web Programming",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
+    await storage.createCourse({
+      order: 6,
+      groupKey: "ict",
+      code: "ICT",
+      title: "Graphic Design",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
+    await storage.createCourse({
+      order: 7,
+      groupKey: "ict",
+      code: "ICT",
+      title: "Software Development",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
+    await storage.createCourse({
+      order: 8,
+      groupKey: "ict",
+      code: "GRC",
+      title: "GRC and Data Protection",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/ict-courses/",
+    });
 
-  await storage.createCourse({
-    order: 1,
-    groupKey: "social-sciences",
-    code: "DCG",
-    title: "Corporate Governance",
-    registerHref: register,
-    viewHref: "https://sgb.ac.ke/corporate-governance/",
-  });
+    await storage.createCourse({
+      order: 1,
+      groupKey: "social-sciences",
+      code: "DCG",
+      title: "Corporate Governance",
+      registerHref: register,
+      viewHref: "https://sgb.ac.ke/corporate-governance/",
+    });
+  }
 
   // Champions
-  const champItems = [
-    {
-      name: "TERESIAH BURUGU",
-      achievement: "Best Student in Company Law in CS",
-      cohort: "December 2022 sitting",
-    },
-    {
-      name: "JULIE ADHIAMBO",
-      achievement: "Best Student in Finance for Decision Making in CS",
-      cohort: "August 2022 sitting",
-    },
-    {
-      name: "SHEILA KABURU",
-      achievement: "Best Student in Finance for Decision Making in CS",
-      cohort: "December 2022 sitting",
-    },
-    {
-      name: "FLORENCE KARIWONYANG",
-      achievement: "Best Student in Financial Markets and Specialized Institutions in CS",
-      cohort: "December 2021 sitting",
-    },
-    {
-      name: "FERINAH OKEMWA",
-      achievement: "Best Student in Meetings Compliance and Administration in CS",
-      cohort: "August 2022 sitting",
-    },
-    {
-      name: "FAITH KAMAU",
-      achievement: "Best Student in Research Consultancy and Advisory in CS",
-      cohort: "December 2021 sitting",
-    },
-    {
-      name: "LILIAN GORO",
-      achievement: "Best Student in Governance Compliance Audit in CS",
-      cohort: "April 2022 sitting",
-    },
-    {
-      name: "DAISY AGNES WAMBUYI",
-      achievement: "Best Student in Governance Compliance Audit in CS",
-      cohort: "August 2022 sitting",
-    },
-    {
-      name: "EDWIN KARANI",
-      achievement: "Best Student in Governance Compliance Audit in CS",
-      cohort: "December 2022 sitting",
-    },
-  ];
-  for (let i = 0; i < champItems.length; i++) {
-    await storage.createChampion({ order: i + 1, ...champItems[i] });
+  const existingChampions = await storage.getChampions();
+  if (existingChampions.length === 0) {
+    const champItems = [
+      {
+        name: "TERESIAH BURUGU",
+        achievement: "Best Student in Company Law in CS",
+        cohort: "December 2022 sitting",
+      },
+      {
+        name: "JULIE ADHIAMBO",
+        achievement: "Best Student in Finance for Decision Making in CS",
+        cohort: "August 2022 sitting",
+      },
+      {
+        name: "SHEILA KABURU",
+        achievement: "Best Student in Finance for Decision Making in CS",
+        cohort: "December 2022 sitting",
+      },
+      {
+        name: "FLORENCE KARIWONYANG",
+        achievement: "Best Student in Financial Markets and Specialized Institutions in CS",
+        cohort: "December 2021 sitting",
+      },
+      {
+        name: "FERINAH OKEMWA",
+        achievement: "Best Student in Meetings Compliance and Administration in CS",
+        cohort: "August 2022 sitting",
+      },
+      {
+        name: "FAITH KAMAU",
+        achievement: "Best Student in Research Consultancy and Advisory in CS",
+        cohort: "December 2021 sitting",
+      },
+      {
+        name: "LILIAN GORO",
+        achievement: "Best Student in Governance Compliance Audit in CS",
+        cohort: "April 2022 sitting",
+      },
+      {
+        name: "DAISY AGNES WAMBUYI",
+        achievement: "Best Student in Governance Compliance Audit in CS",
+        cohort: "August 2022 sitting",
+      },
+      {
+        name: "EDWIN KARANI",
+        achievement: "Best Student in Governance Compliance Audit in CS",
+        cohort: "December 2022 sitting",
+      },
+    ];
+    for (let i = 0; i < champItems.length; i++) {
+      await storage.createChampion({ order: i + 1, ...champItems[i] });
+    }
   }
 
   // Testimonials
-  await storage.createTestimonial({
-    order: 1,
-    quote:
-      "My experience pursuing the CPSP-K course has been truly transformative. The lecturers created an engaging and supportive learning environment.",
-    name: "CPSP Chris Okeno",
-    role: "PhD(Ongoing) MBA, B.Com, MKISM",
-    avatarKey: "avatar-alumni-1",
-    href: "https://sgb.ac.ke/testimonials/",
-  });
-  await storage.createTestimonial({
-    order: 2,
-    quote:
-      "I wanted a school with a good reputation. I was not disappointed—meticulous care and skill in how courses were delivered.",
-    name: "Mary Mwathi Gitonga",
-    role: "Deputy CEO LSK",
-    avatarKey: "avatar-alumni-2",
-    href: "https://sgb.ac.ke/testimonials/",
-  });
-  await storage.createTestimonial({
-    order: 3,
-    quote:
-      "Beyond the curriculum, the virtual talks with industry experts bridged theory and practice. I passed all exams in one attempt.",
-    name: "Ruth N. Kihuria",
-    role: "Advocate, International Justice Mission - Senior Attorney",
-    avatarKey: "avatar-alumni-3",
-    href: "https://sgb.ac.ke/testimonials/",
-  });
+  const existingTestimonials = await storage.getTestimonials();
+  if (existingTestimonials.length === 0) {
+    await storage.createTestimonial({
+      order: 1,
+      quote:
+        "My experience pursuing the CPSP-K course has been truly transformative. The lecturers created an engaging and supportive learning environment.",
+      name: "CPSP Chris Okeno",
+      role: "PhD(Ongoing) MBA, B.Com, MKISM",
+      avatarKey: "avatar-alumni-1",
+      href: "https://sgb.ac.ke/testimonials/",
+    });
+    await storage.createTestimonial({
+      order: 2,
+      quote:
+        "I wanted a school with a good reputation. I was not disappointed—meticulous care and skill in how courses were delivered.",
+      name: "Mary Mwathi Gitonga",
+      role: "Deputy CEO LSK",
+      avatarKey: "avatar-alumni-2",
+      href: "https://sgb.ac.ke/testimonials/",
+    });
+    await storage.createTestimonial({
+      order: 3,
+      quote:
+        "Beyond the curriculum, the virtual talks with industry experts bridged theory and practice. I passed all exams in one attempt.",
+      name: "Ruth N. Kihuria",
+      role: "Advocate, International Justice Mission - Senior Attorney",
+      avatarKey: "avatar-alumni-3",
+      href: "https://sgb.ac.ke/testimonials/",
+    });
+  }
 }
 
 function notFound(res: any) {

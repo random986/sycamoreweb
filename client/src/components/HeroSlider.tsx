@@ -28,10 +28,58 @@ function pickHeroImage(key: string) {
 }
 
 export function HeroSlider({ data }: { data: HomeContentResponse }) {
-  const slides = useMemo(
-    () => data.slides?.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).filter((s) => s.active) ?? [],
-    [data.slides],
-  );
+  const slides = useMemo(() => [
+    {
+      id: "1",
+      title: "INTAKE ONGOING",
+      subtitle: "School of Business",
+      eyebrow: "School of Business",
+      description: "Equip yourself with the skills and knowledge needed to excel in today's dynamic business environment.",
+      ctaLabel: "Register Now",
+      ctaHref: "/register",
+      imageKey: "hero-business"
+    },
+    {
+      id: "2",
+      title: "Future Proof Your Career",
+      subtitle: "School of ICT",
+      eyebrow: "School of ICT",
+      description: "Dive into the world of technology and innovation. Shape the future with cutting-edge skills.",
+      ctaLabel: "Enroll Now",
+      ctaHref: "/enroll",
+      imageKey: "hero-ict"
+    },
+    {
+      id: "3",
+      title: "EXPLORE YOUR PASSION",
+      subtitle: "School of Social Sciences",
+      eyebrow: "School of Social Sciences",
+      description: "Understand society and human behavior to make a meaningful impact in the world.",
+      ctaLabel: "Learn More",
+      ctaHref: "/about",
+      imageKey: "hero-social"
+    },
+    {
+      id: "4",
+      title: "Global Reporting Initiative",
+      subtitle: "GRI Training Program",
+      eyebrow: "GRI Training Program",
+      description: "Enhance your sustainability reporting skills with our comprehensive GRI Training Program.",
+      ctaLabel: "Join Now",
+      ctaHref: "/gri",
+      imageKey: "hero-accounting"
+    },
+    {
+      id: "5",
+      title: "NITA TRAINING PROGRAM",
+      subtitle: "Develop Your Workforce",
+      eyebrow: "Develop Your Workforce",
+      description: "Offer high-quality training to employees to upgrade and develop their skill sets with our NITA accredited programs.",
+      ctaLabel: "Learn More",
+      ctaHref: "/nita",
+      imageKey: "hero-business"
+    }
+  ], []);
 
   const [index, setIndex] = useState(0);
   const timerRef = useRef<number | null>(null);
@@ -51,158 +99,103 @@ export function HeroSlider({ data }: { data: HomeContentResponse }) {
     return () => {
       if (timerRef.current) window.clearInterval(timerRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, slides.length]);
 
-  const active = slides[index];
+  if (slides.length === 0) return null;
 
   return (
-    <section className="relative overflow-hidden" data-testid="hero">
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(1200px_700px_at_20%_20%,hsl(var(--accent)/0.20),transparent_55%),radial-gradient(900px_560px_at_82%_30%,hsl(var(--primary)/0.22),transparent_55%)]" />
-        <div className="absolute inset-0 opacity-[0.20] grain" />
-      </div>
-
-      <div className="container-pro relative py-10 sm:py-14 lg:py-18">
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="inline-flex flex-wrap gap-2" data-testid="hero-intake-badges">
-              <Badge className="rounded-full bg-card/70 text-foreground border border-border/70 backdrop-blur-xl">
-                Feb / May / Sep Intakes
-              </Badge>
-              <Badge className="rounded-full bg-gradient-to-r from-primary/10 to-accent/10 text-foreground border border-border/70">
-                Online & In-person
-              </Badge>
-              <Badge className="rounded-full bg-gradient-to-r from-accent/15 to-primary/15 text-foreground border border-border/70">
-                Industry-aligned
-              </Badge>
-            </div>
-
-            <div className="mt-6">
-              <div
-                className="text-xs font-bold uppercase tracking-[0.22em] text-accent/90"
-                data-testid="hero-eyebrow"
-              >
-                {active?.eyebrow ?? "Professional Education"}
-              </div>
-
-              <h1
-                className="mt-3 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.02] tracking-tight"
-                data-testid="hero-title"
-              >
-                {active?.title ?? "Upskill with confidence. Lead with credibility."}
-              </h1>
-
-              <p className="mt-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl" data-testid="hero-subtitle">
-                {active?.subtitle ??
-                  "Earn practical credentials across ICT, Accounting, Business, and Social Sciences — guided by experienced instructors and supported by a career-ready community."}
-              </p>
-
-              <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
-                <Button
-                  asChild
-                  className={cn(
-                    "rounded-xl px-6 py-6 sm:py-5 text-base font-semibold",
-                    "bg-gradient-to-r from-primary to-accent text-primary-foreground",
-                    "shadow-pro-md hover:shadow-pro-lg transition-all duration-200",
-                    "relative overflow-hidden sheen",
-                  )}
-                  data-testid="hero-cta-primary"
-                >
-                  <Link href={active?.ctaHref ?? "/register"}>
-                    {active?.ctaLabel ?? "Register Now"} <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-
-                <Button
-                  asChild
-                  variant="outline"
-                  className="rounded-xl px-6 py-6 sm:py-5 text-base font-semibold bg-card/60 backdrop-blur-xl border-border/70 hover:bg-card transition-all duration-200"
-                  data-testid="hero-cta-secondary"
-                >
-                  <Link href="/courses">Browse Courses</Link>
-                </Button>
-              </div>
-
-              <div className="mt-8 grid grid-cols-3 gap-3 max-w-xl" data-testid="hero-stats">
-                {[
-                  { label: "Learners", value: "12k+" },
-                  { label: "Courses", value: "80+" },
-                  { label: "Completion", value: "94%" },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    className="rounded-2xl border border-border/70 bg-card/60 backdrop-blur-xl p-4 shadow-pro"
-                    data-testid={`hero-stat-${s.label.toLowerCase()}`}
-                  >
-                    <div className="font-display text-xl sm:text-2xl font-extrabold">{s.value}</div>
-                    <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <section className="relative w-full h-[620px] lg:h-[750px] overflow-hidden bg-black" data-testid="hero">
+      {slides.map((slide, i) => (
+        <div
+          key={slide.id}
+          className={cn(
+            "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+            i === index ? "opacity-100 z-10" : "opacity-0 z-0"
+          )}
+        >
+          {/* Background Image */}
+          <div className="absolute inset-0 overflow-hidden">
+            <img
+              src={pickHeroImage(slide.imageKey ?? "")}
+              alt={slide.title}
+              className="w-full h-full object-cover scale-105 animate-slow-zoom"
+            />
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative rounded-3xl overflow-hidden border border-border/70 shadow-pro-lg bg-card" data-testid="hero-media">
-              <div className="absolute inset-0 bg-[radial-gradient(700px_500px_at_20%_25%,hsl(var(--accent)/0.22),transparent_65%),radial-gradient(800px_500px_at_78%_20%,hsl(var(--primary)/0.20),transparent_60%)]" />
-              <img
-                src={pickHeroImage(active?.imageKey ?? "")}
-                alt={active?.title ?? "SGB Institute hero"}
-                className="relative w-full h-[360px] sm:h-[430px] lg:h-[520px] object-cover"
-                data-testid="hero-image"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                <div className="rounded-2xl glass p-4 shadow-pro" data-testid="hero-card">
-                  <div className="text-xs font-bold uppercase tracking-[0.18em] text-accent/90">Next intake</div>
-                  <div className="mt-1 font-display text-lg font-extrabold">Admissions open</div>
-                  <div className="mt-1 text-xs text-muted-foreground">Secure a seat early — limited cohorts.</div>
-                </div>
+          {/* New Green Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#05553F] via-[#05553F]/60 to-transparent" />
 
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => go(index - 1)}
-                    className="h-10 w-10 rounded-xl glass shadow-pro hover:shadow-pro-md transition-all duration-200 grid place-items-center"
-                    data-testid="hero-prev"
-                    aria-label="Previous slide"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => go(index + 1)}
-                    className="h-10 w-10 rounded-xl glass shadow-pro hover:shadow-pro-md transition-all duration-200 grid place-items-center"
-                    data-testid="hero-next"
-                    aria-label="Next slide"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
+          {/* Content Overlay */}
+          <div className="absolute inset-0 flex items-center">
+            <div className="container-pro w-full">
+              <div className="max-w-2xl text-white">
+                <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-left-8 duration-700">
+                  <div className="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded text-[11px] font-semibold uppercase tracking-[0.2em] mb-2 self-start">
+                    {slide.eyebrow}
+                  </div>
+                  <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold uppercase tracking-tighter leading-[0.9] mb-4">
+                    {slide.title}
+                  </h1>
+                  <p className="text-lg md:text-xl text-white/90 max-w-xl font-medium leading-relaxed mb-8">
+                    {slide.description}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Button
+                      asChild
+                      size="lg"
+                      className="bg-white text-[#05553F] hover:bg-white/90 font-medium uppercase tracking-tight h-14 px-10 rounded-full shadow-xl text-[15px]"
+                    >
+                      <Link href={slide.ctaHref}>{slide.ctaLabel}</Link>
+                    </Button>
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="lg"
+                      className="border-white text-white hover:bg-white/10 font-medium uppercase tracking-tight h-14 px-8 rounded-full backdrop-blur-sm text-[15px]"
+                    >
+                      <Link href="/courses">View Our Courses</Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
-
-            {slides.length > 1 && (
-              <div className="mt-4 flex items-center justify-center gap-2" data-testid="hero-dots">
-                {slides.map((s, i) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setIndex(i)}
-                    className={cn(
-                      "h-2.5 rounded-full transition-all duration-300",
-                      i === index ? "w-10 bg-gradient-to-r from-primary to-accent shadow-sm" : "w-2.5 bg-border hover:bg-muted-foreground/40",
-                    )}
-                    aria-label={`Go to slide ${i + 1}`}
-                    data-testid={`hero-dot-${i}`}
-                  />
-                ))}
-              </div>
-            )}
           </div>
         </div>
-      </div>
+      ))}
+
+      {/* Navigation Arrows */}
+      {slides.length > 1 && (
+        <>
+          <button
+            onClick={() => go(index - 1)}
+            className="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all z-20 group border border-white/20"
+          >
+            <ChevronLeft className="w-6 h-6 group-hover:scale-110" />
+          </button>
+          <button
+            onClick={() => go(index + 1)}
+            className="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all z-20 group border border-white/20"
+          >
+            <ChevronRight className="w-6 h-6 group-hover:scale-110" />
+          </button>
+        </>
+      )}
+
+      {/* Dots */}
+      {slides.length > 1 && (
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 z-20">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIndex(i)}
+              className={cn(
+                "w-3 h-3 rounded-full transition-all duration-300",
+                i === index ? "bg-white w-10" : "bg-white/20 hover:bg-white/40"
+              )}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

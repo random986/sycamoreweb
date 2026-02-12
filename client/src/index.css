@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -7,11 +7,12 @@
 :root {
   --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial,
     sans-serif;
-  --font-body: "Roboto", ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial,
+  --font-body: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial,
     sans-serif;
 
   /* Professional academic brand — maroon/rose accents */
-  --background: 210 25% 99%;
+  --background: 0 0% 98.4%;
+  /* #fbfbfb */
   --foreground: 222 40% 12%;
 
   --card: 0 0% 100%;
@@ -28,18 +29,20 @@
   --secondary: 221 22% 96%;
   --secondary-foreground: 222 40% 14%;
 
-  --primary: 335 95% 29%; /* #910340-ish */
+  --primary: 164 100% 25%;
+  /* #05553F Brand Green */
   --primary-foreground: 0 0% 100%;
 
-  --accent: 337 70% 41%; /* #B31F5F-ish */
+  --accent: 164 100% 25%;
+  /* Brighter Sycamore Green */
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 78% 52%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 225 22% 88%;
-  --input: 225 22% 84%;
-  --ring: 337 70% 41%;
+  --border: 164 20% 88%;
+  --input: 164 20% 84%;
+  --ring: 164 89% 17%;
 
   --chart-1: 335 95% 29%;
   --chart-2: 337 70% 41%;
@@ -75,18 +78,18 @@
   --secondary: 224 26% 14%;
   --secondary-foreground: 210 20% 96%;
 
-  --primary: 337 75% 56%;
-  --primary-foreground: 222 44% 10%;
+  --primary: 164 89% 40%;
+  --primary-foreground: 164 89% 5%;
 
-  --accent: 335 85% 62%;
-  --accent-foreground: 222 44% 10%;
+  --accent: 164 89% 50%;
+  --accent-foreground: 164 89% 5%;
 
   --destructive: 0 74% 54%;
   --destructive-foreground: 0 0% 100%;
 
-  --border: 224 26% 20%;
-  --input: 224 26% 24%;
-  --ring: 337 75% 56%;
+  --border: 164 26% 20%;
+  --input: 164 26% 24%;
+  --ring: 164 89% 40%;
 
   --shadow-2xs: 0 1px 0 0 hsl(0 0% 0% / 0.2);
   --shadow-xs: 0 1px 2px hsl(0 0% 0% / 0.3);
@@ -110,6 +113,11 @@
     text-rendering: geometricPrecision;
   }
 
+  p {
+    @apply text-base leading-relaxed;
+    font-family: var(--font-body);
+  }
+
   h1,
   h2,
   h3,
@@ -121,7 +129,8 @@
   }
 
   ::selection {
-    background: hsl(var(--accent) / 0.25);
+    background: #05553F;
+    color: white;
   }
 }
 
@@ -129,20 +138,19 @@
   .font-display {
     font-family: var(--font-display);
   }
+
   .font-body {
     font-family: var(--font-body);
   }
 
   .container-pro {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-[1600px] mx-auto px-4 sm:px-10 lg:px-16;
   }
 
   .glass {
-    background: linear-gradient(
-      135deg,
-      hsl(var(--card) / 0.70),
-      hsl(var(--card) / 0.45)
-    );
+    background: linear-gradient(135deg,
+        hsl(var(--card) / 0.70),
+        hsl(var(--card) / 0.45));
     border: 1px solid hsl(var(--border) / 0.8);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -161,9 +169,11 @@
   .shadow-pro {
     box-shadow: var(--shadow-sm);
   }
+
   .shadow-pro-md {
     box-shadow: var(--shadow-md);
   }
+
   .shadow-pro-lg {
     box-shadow: var(--shadow-lg);
   }
@@ -177,11 +187,9 @@
   }
 
   .link-underline {
-    background-image: linear-gradient(
-      to right,
-      hsl(var(--accent)),
-      hsl(var(--primary))
-    );
+    background-image: linear-gradient(to right,
+        hsl(var(--accent)),
+        hsl(var(--primary)));
     background-size: 100% 2px;
     background-position: 0 100%;
     background-repeat: no-repeat;
@@ -194,6 +202,7 @@
       transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
     will-change: transform, opacity;
   }
+
   .reveal.is-inview {
     opacity: 1;
     transform: translateY(0px);
@@ -203,13 +212,16 @@
     0% {
       transform: translateY(0px);
     }
+
     50% {
       transform: translateY(-6px);
     }
+
     100% {
       transform: translateY(0px);
     }
   }
+
   .floaty {
     animation: floaty 7s ease-in-out infinite;
   }
@@ -219,24 +231,25 @@
       transform: translateX(-120%) skewX(-12deg);
       opacity: 0;
     }
+
     30% {
       opacity: 0.65;
     }
+
     100% {
       transform: translateX(220%) skewX(-12deg);
       opacity: 0;
     }
   }
+
   .sheen::after {
     content: "";
     position: absolute;
     inset: -40% -30%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      hsl(0 0% 100% / 0.35),
-      transparent
-    );
+    background: linear-gradient(90deg,
+        transparent,
+        hsl(0 0% 100% / 0.35),
+        transparent);
     transform: translateX(-120%) skewX(-12deg);
     animation: sheen 4.8s ease-in-out infinite;
     pointer-events: none;

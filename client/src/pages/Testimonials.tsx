@@ -22,13 +22,13 @@ export default function TestimonialsPage() {
   return (
     <div className="min-h-screen" data-testid="page-testimonials">
       <Seo
-        title="Testimonials — SGB Institute"
-        description="Hear from SGB learners and professionals who upgraded their skills through our courses and trainings."
+        title="Testimonials — Sycamore Development Institute"
+        description="Hear from Sycamore learners and professionals who upgraded their skills through our courses and trainings."
         path="/testimonials"
       />
       <SiteHeader />
 
-      <main className="container-pro py-14">
+      <main className="container-pro pt-24 pb-14 border-t border-gray-100">
         <Reveal data-testid="testimonials-hero">
           <SectionHeading
             eyebrow="Testimonials"
