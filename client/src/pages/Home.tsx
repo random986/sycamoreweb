@@ -49,8 +49,75 @@ function safeIntakeBadges(badges?: unknown): string[] {
   return badges.filter((b) => typeof b === "string") as string[];
 }
 
+const allTestimonials = [
+  {
+    quote: "My experience pursuing the CPSP-K course at Sycamore Development Institute has been truly transformative.",
+    highlight: "The dedication, professionalism, and in-depth knowledge of the lecturers",
+    rest: "created an engaging and supportive learning environment that made even the most complex topics manageable and rewarding...",
+    name: "CPSP Chris Okeno",
+    title: "PhD(Ongoing) MBA, B.Com, MKISM"
+  },
+  {
+    quote: "I knew that I wanted to earn my Certified Public Secretaries (CPS) certificate from a school with a good reputation. I can equivocally state that",
+    highlight: "I was not disappointed with Sycamore Development Institute.",
+    rest: "Owing to the meticulous care and skill with which all the courses were delivered, I achieved excellence in my studies.",
+    name: "Mary Mwathi Gitonqa",
+    title: "Deputy CEO LSK"
+  },
+  {
+    quote: "Beyond the curriculum,",
+    highlight: "the talks with industry experts provided a bridge to practice.",
+    rest: "With comprehensive support, I successfully passed all exams and emerged top student in Governance Audit exam of April 2023.",
+    name: "Ruth N. Kihurie",
+    title: "Advocate, International Justice Mission"
+  },
+  {
+    quote: "The CPA program at Sycamore was rigorous but incredibly rewarding.",
+    highlight: "The instructors' expertise and dedication",
+    rest: "helped me pass all sections on my first attempt. I'm now working at a Big Four accounting firm, thanks to the solid foundation I received.",
+    name: "John Kamau Njoroge",
+    title: "CPA, Senior Auditor"
+  },
+  {
+    quote: "I enrolled in the CHRP course to advance my HR career, and",
+    highlight: "the practical insights I gained were invaluable.",
+    rest: "The case studies and real-world applications prepared me perfectly for the certification exam and my current role as HR Director.",
+    name: "Sarah Achieng Odhiambo",
+    title: "CHRP, HR Director"
+  },
+  {
+    quote: "The CIFA program exceeded all my expectations.",
+    highlight: "The curriculum was comprehensive and industry-relevant,",
+    rest: "providing me with the analytical skills and knowledge needed to excel in investment analysis. I highly recommend Sycamore to aspiring finance professionals.",
+    name: "Michael Kiprop Koech",
+    title: "CIFA, Investment Analyst"
+  },
+  {
+    quote: "Studying Corporate Governance at Sycamore transformed my understanding of organizational leadership.",
+    highlight: "The quality of instruction and practical approach",
+    rest: "enabled me to implement best practices in my organization immediately. This course was a game-changer for my career.",
+    name: "Patricia Wambui Kariuki",
+    title: "DCG, Corporate Secretary"
+  },
+  {
+    quote: "The ICDL CORE program provided me with essential digital literacy skills.",
+    highlight: "The hands-on training and patient instructors",
+    rest: "made learning enjoyable and effective. I'm now confident in using various software applications in my daily work.",
+    name: "David Omondi Otieno",
+    title: "ICDL Certified, IT Support Specialist"
+  },
+  {
+    quote: "The Certified Forensic Fraud Examiner course was exceptionally comprehensive.",
+    highlight: "The real-world case studies and expert instructors",
+    rest: "equipped me with the skills to detect and prevent fraud effectively. This certification has significantly enhanced my career prospects.",
+    name: "Elizabeth Njeri Maina",
+    title: "CFFE, Fraud Investigation Manager"
+  }
+];
+
 export default function Home() {
   const { data, isLoading, error, refetch } = useHomeContent();
+  const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
 
   return (
     <div className="min-h-screen bg-background" data-testid="page-home">
@@ -325,121 +392,47 @@ export default function Home() {
                 </div>
               </Reveal>
 
-              {(() => {
-                const [currentIndex, setCurrentIndex] = useState(0);
+              {/* Navigation Arrows moved above testimonials for mobile, or kept below? Design has below. */}
 
-                const allTestimonials = [
-                  {
-                    quote: "My experience pursuing the CPSP-K course at Sycamore Development Institute has been truly transformative.",
-                    highlight: "The dedication, professionalism, and in-depth knowledge of the lecturers",
-                    rest: "created an engaging and supportive learning environment that made even the most complex topics manageable and rewarding...",
-                    name: "CPSP Chris Okeno",
-                    title: "PhD(Ongoing) MBA, B.Com, MKISM"
-                  },
-                  {
-                    quote: "I knew that I wanted to earn my Certified Public Secretaries (CPS) certificate from a school with a good reputation. I can equivocally state that",
-                    highlight: "I was not disappointed with Sycamore Development Institute.",
-                    rest: "Owing to the meticulous care and skill with which all the courses were delivered, I achieved excellence in my studies.",
-                    name: "Mary Mwathi Gitonqa",
-                    title: "Deputy CEO LSK"
-                  },
-                  {
-                    quote: "Beyond the curriculum,",
-                    highlight: "the talks with industry experts provided a bridge to practice.",
-                    rest: "With comprehensive support, I successfully passed all exams and emerged top student in Governance Audit exam of April 2023.",
-                    name: "Ruth N. Kihurie",
-                    title: "Advocate, International Justice Mission"
-                  },
-                  {
-                    quote: "The CPA program at Sycamore was rigorous but incredibly rewarding.",
-                    highlight: "The instructors' expertise and dedication",
-                    rest: "helped me pass all sections on my first attempt. I'm now working at a Big Four accounting firm, thanks to the solid foundation I received.",
-                    name: "John Kamau Njoroge",
-                    title: "CPA, Senior Auditor"
-                  },
-                  {
-                    quote: "I enrolled in the CHRP course to advance my HR career, and",
-                    highlight: "the practical insights I gained were invaluable.",
-                    rest: "The case studies and real-world applications prepared me perfectly for the certification exam and my current role as HR Director.",
-                    name: "Sarah Achieng Odhiambo",
-                    title: "CHRP, HR Director"
-                  },
-                  {
-                    quote: "The CIFA program exceeded all my expectations.",
-                    highlight: "The curriculum was comprehensive and industry-relevant,",
-                    rest: "providing me with the analytical skills and knowledge needed to excel in investment analysis. I highly recommend Sycamore to aspiring finance professionals.",
-                    name: "Michael Kiprop Koech",
-                    title: "CIFA, Investment Analyst"
-                  },
-                  {
-                    quote: "Studying Corporate Governance at Sycamore transformed my understanding of organizational leadership.",
-                    highlight: "The quality of instruction and practical approach",
-                    rest: "enabled me to implement best practices in my organization immediately. This course was a game-changer for my career.",
-                    name: "Patricia Wambui Kariuki",
-                    title: "DCG, Corporate Secretary"
-                  },
-                  {
-                    quote: "The ICDL CORE program provided me with essential digital literacy skills.",
-                    highlight: "The hands-on training and patient instructors",
-                    rest: "made learning enjoyable and effective. I'm now confident in using various software applications in my daily work.",
-                    name: "David Omondi Otieno",
-                    title: "ICDL Certified, IT Support Specialist"
-                  },
-                  {
-                    quote: "The Certified Forensic Fraud Examiner course was exceptionally comprehensive.",
-                    highlight: "The real-world case studies and expert instructors",
-                    rest: "equipped me with the skills to detect and prevent fraud effectively. This certification has significantly enhanced my career prospects.",
-                    name: "Elizabeth Njeri Maina",
-                    title: "CFFE, Fraud Investigation Manager"
-                  }
-                ];
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {allTestimonials.slice(currentTestimonialIndex, currentTestimonialIndex + 3).map((testimonial, idx) => (
+                  <Reveal key={currentTestimonialIndex + idx} delayMs={idx * 100}>
+                    <div className="bg-[#05553F]/5 rounded-2xl p-8 border border-[#05553F]/10 flex flex-col h-full hover:shadow-lg hover:border-[#05553F]/30 transition-all">
+                      <p className="text-gray-700 leading-relaxed mb-8 text-[15px]">
+                        "{testimonial.quote} <strong className="font-bold text-[#05553F]">{testimonial.highlight}</strong> {testimonial.rest}"
+                      </p>
 
-                const visibleTestimonials = allTestimonials.slice(currentIndex, currentIndex + 3);
-
-                return (
-                  <>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                      {visibleTestimonials.map((testimonial, idx) => (
-                        <Reveal key={currentIndex + idx} delayMs={idx * 100}>
-                          <div className="bg-[#05553F]/5 rounded-2xl p-8 border border-[#05553F]/10 flex flex-col h-full hover:shadow-lg hover:border-[#05553F]/30 transition-all">
-                            <p className="text-gray-700 leading-relaxed mb-8 text-[15px]">
-                              "{testimonial.quote} <strong className="font-bold text-[#05553F]">{testimonial.highlight}</strong> {testimonial.rest}"
-                            </p>
-
-                            <div className="mt-auto flex items-center gap-4 pt-6 border-t border-[#05553F]/20">
-                              <div className="w-12 h-12 rounded-full bg-[#05553F]/10 flex items-center justify-center shrink-0">
-                                <Users size={24} className="text-[#05553F]" />
-                              </div>
-                              <div>
-                                <p className="font-bold text-gray-900 text-sm">{testimonial.name}</p>
-                                <p className="text-xs text-gray-600 mt-0.5">{testimonial.title}</p>
-                              </div>
-                            </div>
-                          </div>
-                        </Reveal>
-                      ))}
+                      <div className="mt-auto flex items-center gap-4 pt-6 border-t border-[#05553F]/20">
+                        <div className="w-12 h-12 rounded-full bg-[#05553F]/10 flex items-center justify-center shrink-0">
+                          <Users size={24} className="text-[#05553F]" />
+                        </div>
+                        <div>
+                          <p className="font-bold text-gray-900 text-sm">{testimonial.name}</p>
+                          <p className="text-xs text-gray-600 mt-0.5">{testimonial.title}</p>
+                        </div>
+                      </div>
                     </div>
+                  </Reveal>
+                ))}
+              </div>
 
-                    {/* Navigation Arrows */}
-                    <div className="flex items-center justify-center gap-4 mt-12">
-                      <button
-                        onClick={() => setCurrentIndex(Math.max(0, currentIndex - 3))}
-                        disabled={currentIndex === 0}
-                        className="w-10 h-10 rounded-full border-2 border-[#05553F] flex items-center justify-center hover:bg-[#05553F] hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#05553F]"
-                      >
-                        <ChevronLeft size={20} className="text-current" />
-                      </button>
-                      <button
-                        onClick={() => setCurrentIndex(Math.min(allTestimonials.length - 3, currentIndex + 3))}
-                        disabled={currentIndex >= allTestimonials.length - 3}
-                        className="w-10 h-10 rounded-full border-2 border-[#05553F] flex items-center justify-center hover:bg-[#05553F] hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#05553F]"
-                      >
-                        <ChevronRight size={20} className="text-current" />
-                      </button>
-                    </div>
-                  </>
-                );
-              })()}
+              {/* Navigation Arrows */}
+              <div className="flex items-center justify-center gap-4 mt-12">
+                <button
+                  onClick={() => setCurrentTestimonialIndex(Math.max(0, currentTestimonialIndex - 3))}
+                  disabled={currentTestimonialIndex === 0}
+                  className="w-10 h-10 rounded-full border-2 border-[#05553F] flex items-center justify-center hover:bg-[#05553F] hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#05553F]"
+                >
+                  <ChevronLeft size={20} className="text-current" />
+                </button>
+                <button
+                  onClick={() => setCurrentTestimonialIndex(Math.min(allTestimonials.length - 3, currentTestimonialIndex + 3))}
+                  disabled={currentTestimonialIndex >= allTestimonials.length - 3}
+                  className="w-10 h-10 rounded-full border-2 border-[#05553F] flex items-center justify-center hover:bg-[#05553F] hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-[#05553F]"
+                >
+                  <ChevronRight size={20} className="text-current" />
+                </button>
+              </div>
             </div>
           </section>
 
