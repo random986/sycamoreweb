@@ -79,13 +79,13 @@ export default function CourseDetail() {
                 <div className="flex flex-col lg:flex-row gap-16 relative">
 
                     {/* Main Content (Left Column) */}
-                    <div className="flex-1 min-w-0 space-y-20">
+                    <div className="flex-1 min-w-0 space-y-8">
 
                         {/* Section: About */}
                         <Reveal>
                             <section id="about">
-                                <h2 className="text-[18px] font-black uppercase tracking-[0.2em] text-[#05553F] mb-4">About the Course</h2>
-                                <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed font-medium">
+                                <h2 className="text-[17px] font-bold text-[#05553F] mb-3">About the Course</h2>
+                                <div className="prose max-w-none text-gray-700 leading-relaxed text-sm">
                                     {course.aboutText}
                                 </div>
                             </section>
@@ -94,8 +94,8 @@ export default function CourseDetail() {
                         {/* Section: Who Can Study */}
                         <Reveal delayMs={100}>
                             <section id="study">
-                                <h2 className="text-[18px] font-black uppercase tracking-[0.2em] text-[#05553F] mb-4">Who Can Study</h2>
-                                <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed font-medium">
+                                <h2 className="text-[17px] font-bold text-[#05553F] mb-3">Who Can Study</h2>
+                                <div className="prose max-w-none text-gray-700 leading-relaxed text-sm">
                                     {course.whoCanStudy}
                                 </div>
                             </section>
@@ -104,7 +104,7 @@ export default function CourseDetail() {
                         {/* Section: Mode of Study */}
                         <Reveal delayMs={200}>
                             <section id="mode">
-                                <h2 className="text-[18px] font-black uppercase tracking-[0.2em] text-[#05553F] mb-6">Mode of Study</h2>
+                                <h2 className="text-[17px] font-bold text-[#05553F] mb-4">Mode of Study</h2>
                                 <div className="grid grid-cols-1 gap-4">
                                     {course.modeOfStudy.map((mode, i) => (
                                         <div key={i} className="flex items-center gap-4 group">
@@ -124,17 +124,17 @@ export default function CourseDetail() {
                         {/* Section: Curriculum */}
                         <Reveal delayMs={300}>
                             <section id="curriculum">
-                                <h2 className="text-[18px] font-black uppercase tracking-[0.2em] text-[#05553F] mb-8">Curriculum</h2>
+                                <h2 className="text-[17px] font-bold text-[#05553F] mb-5">Curriculum</h2>
                                 {course.curriculum.pathway ? (
                                     <p className="text-gray-700 font-medium text-[16px] leading-relaxed italic">{course.curriculum.pathway}</p>
                                 ) : (
                                     <Tabs defaultValue={(course.curriculum.levels || course.curriculum.parts || course.curriculum.modules)?.[0].name} className="w-full">
-                                        <TabsList className="w-full justify-start bg-transparent h-auto p-0 mb-8 border-none overflow-x-auto gap-3">
+                                        <TabsList className="w-full justify-start bg-transparent h-auto p-0 mb-8 border-none overflow-x-auto gap-2">
                                             {(course.curriculum.levels || course.curriculum.parts || course.curriculum.modules)?.map((level: any) => (
                                                 <TabsTrigger
                                                     key={level.name}
                                                     value={level.name}
-                                                    className="rounded-lg bg-gray-50 data-[state=active]:bg-[#05553F] data-[state=active]:text-white px-8 py-3 font-bold text-[13px] uppercase tracking-widest transition-all"
+                                                    className="rounded-md bg-[#f8f9fa] data-[state=active]:bg-[#05553F] data-[state=active]:text-white text-gray-500 px-8 py-3 font-bold text-xs uppercase tracking-widest transition-all"
                                                 >
                                                     {level.name}
                                                 </TabsTrigger>
@@ -143,7 +143,7 @@ export default function CourseDetail() {
 
                                         {(course.curriculum.levels || course.curriculum.parts || course.curriculum.modules)?.map((level: any) => (
                                             <TabsContent key={level.name} value={level.name} className="mt-0 outline-none">
-                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-12">
+                                                <div className="flex flex-col gap-1">
                                                     {(level.modules || level.units).map((m: string, mi: number) => (
                                                         <div key={mi} className="flex items-center gap-3 py-2 border-b border-gray-50">
                                                             <FileText className="h-4 w-4 text-[#05553F]/40 shrink-0" />
@@ -162,24 +162,24 @@ export default function CourseDetail() {
                         {course.fees && (
                             <Reveal delayMs={400}>
                                 <section id="fees">
-                                    <h2 className="text-[18px] font-black uppercase tracking-[0.2em] text-[#05553F] mb-8">Fees Structure</h2>
-                                    <div className="overflow-hidden rounded-xl border border-gray-100 shadow-sm">
-                                        <table className="w-full text-left border-collapse">
+                                    <h2 className="text-[17px] font-bold text-[#05553F] mb-4">Fees Structure</h2>
+                                    <div className="overflow-x-auto w-full mb-8">
+                                        <table className="w-full text-left border-collapse border border-gray-300 min-w-[600px]">
                                             <thead>
-                                                <tr className="bg-gray-50 border-b border-gray-100 font-black text-[10px] uppercase tracking-[0.2em] text-gray-500">
-                                                    <th className="px-8 py-5">Level</th>
-                                                    <th className="px-8 py-5">Duration</th>
-                                                    <th className="px-8 py-5">Fees</th>
-                                                    <th className="px-8 py-5">Per Unit</th>
+                                                <tr>
+                                                    <th className="px-5 py-3 border border-gray-300 font-bold text-[11px] uppercase text-slate-600 bg-white">Level</th>
+                                                    <th className="px-5 py-3 border border-gray-300 font-bold text-[11px] uppercase text-slate-600 bg-white">Duration</th>
+                                                    <th className="px-5 py-3 border border-gray-300 font-bold text-[11px] uppercase text-slate-600 bg-white">Fees</th>
+                                                    <th className="px-5 py-3 border border-gray-300 font-bold text-[11px] uppercase text-slate-600 bg-white">Per Unit</th>
                                                 </tr>
                                             </thead>
-                                            <tbody className="divide-y divide-gray-50">
+                                            <tbody>
                                                 {course.fees.map((f, i) => (
-                                                    <tr key={i} className="hover:bg-gray-50/50 transition-colors">
-                                                        <td className="px-8 py-6 font-bold text-gray-900 text-[14px] uppercase">{f.level}</td>
-                                                        <td className="px-8 py-6 text-gray-600 font-medium text-[14px]">{f.duration}</td>
-                                                        <td className="px-8 py-6 font-bold text-gray-900 text-[14px]">{f.fees}</td>
-                                                        <td className="px-8 py-6 text-gray-500 font-medium text-[14px]">{f.perUnit}</td>
+                                                    <tr key={i} className="bg-white">
+                                                        <td className="px-5 py-3 border border-gray-300 font-medium text-slate-600 text-[13px] uppercase">{f.level}</td>
+                                                        <td className="px-5 py-3 border border-gray-300 font-medium text-slate-600 text-[13px]">{f.duration}</td>
+                                                        <td className="px-5 py-3 border border-gray-300 font-medium text-slate-600 text-[13px]">{f.fees}</td>
+                                                        <td className="px-5 py-3 border border-gray-300 font-medium text-slate-600 text-[13px]">{f.perUnit}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>
@@ -196,10 +196,10 @@ export default function CourseDetail() {
                     <aside className="w-full lg:w-[350px] shrink-0">
                         <div className="lg:sticky lg:top-32 space-y-8">
                             {/* Registration Card */}
-                            <Card className="bg-[#05553F] text-white p-8 rounded-2xl border-none shadow-xl">
-                                <h3 className="text-xl font-bold mb-4 leading-tight">Register and enhance your professional skills.</h3>
+                            <Card className="bg-[#05553F] text-white p-6 rounded-lg border-none shadow-sm">
+                                <h3 className="text-lg font-bold mb-3 leading-tight">Register and enhance your professional skills.</h3>
                                 <Button
-                                    className="w-full bg-white text-[#05553F] hover:bg-gray-100 h-14 rounded-lg font-bold uppercase tracking-wider text-sm shadow-md mt-4"
+                                    className="w-full bg-white text-[#05553F] hover:bg-gray-50 h-12 rounded font-bold uppercase tracking-wider text-xs shadow-sm mt-3"
                                     onClick={() => {
                                         const message = `Hi! I'm interested in enrolling for the ${course.title} course. Please provide me with more information.`;
                                         const whatsappUrl = `https://wa.me/254726441370?text=${encodeURIComponent(message)}`;
@@ -211,28 +211,29 @@ export default function CourseDetail() {
                             </Card>
 
                             {/* Duration Card */}
-                            <div className="p-6 rounded-2xl border-2 border-[#05553F]/10 bg-[#05553F]/5 flex items-center gap-4">
-                                <div className="h-10 w-10 rounded-full bg-white flex items-center justify-center border border-[#05553F]/20 shadow-sm">
-                                    <Clock className="h-5 w-5 text-[#05553F]" />
+                            <div className="p-5 rounded-lg border-2 border-[#05553F]/20 bg-white flex items-center gap-3">
+                                <div className="h-6 w-6 rounded-full bg-[#05553F]/10 flex items-center justify-center">
+                                    <Clock className="h-3 w-3 text-[#05553F]" />
                                 </div>
-                                <div className="flex flex-col">
-                                    <span className="text-[10px] uppercase font-black tracking-widest text-[#05553F]/60">Duration</span>
-                                    <span className="text-lg font-bold text-gray-900 leading-none">{course.duration}</span>
+                                <div className="flex items-center gap-2">
+                                    <span className="text-xs font-bold text-[#05553F]">Duration:</span>
+                                    <span className="text-xs font-semibold text-gray-700">{course.duration}</span>
                                 </div>
                             </div>
 
                             {/* Entry Qualifications Card */}
-                            <div className="p-8 rounded-2xl border-2 border-[#05553F]/10 bg-white">
-                                <h4 className="text-[15px] font-black uppercase tracking-widest text-[#05553F] mb-4 border-b border-[#05553F]/10 pb-4">
+                            <div className="p-5 rounded-lg border-2 border-[#05553F]/20 bg-white">
+                                <h4 className="text-sm font-bold text-[#05553F] mb-3">
                                     Entry Qualifications
                                 </h4>
-                                <ul className="space-y-4">
+                                <div className="w-4 h-0.5 bg-[#05553F] mb-4"></div>
+                                <ul className="space-y-3">
                                     {course.entryQualifications.map((eq, i) => (
                                         <li key={i} className="flex items-start gap-3">
-                                            <div className="mt-1 bg-[#05553F] rounded-full p-0.5">
+                                            <div className="mt-0.5 bg-[#05553F] rounded-full p-0.5 shrink-0">
                                                 <CheckCircle2 className="h-3 w-3 text-white" />
                                             </div>
-                                            <span className="text-sm font-semibold text-gray-700 leading-snug">{eq}</span>
+                                            <span className="text-xs text-[#05553F] font-medium leading-snug">{eq}</span>
                                         </li>
                                     ))}
                                 </ul>

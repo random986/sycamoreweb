@@ -240,7 +240,7 @@ async function seedDatabase() {
       code: "CFFE",
       title: "Certified Forensic Fraud Examiner",
       registerHref: register,
-      viewHref: "https://sgb.ac.ke/cffe-course/",
+      viewHref: "/courses/cffe",
     });
     await storage.createCourse({
       order: 2,

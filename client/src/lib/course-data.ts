@@ -44,9 +44,9 @@ export const courseData: Record<string, CourseDetail> = {
         ],
         curriculum: {
             modules: [
-                { name: "Module 1", units: ["Introduction to Forensic Accounting & Audit"] },
-                { name: "Module 2", units: ["Fraud & Corruption Schemes"] },
-                { name: "Module 3", units: ["Overview of the Legal & Justice System"] }
+                { name: "Module 1", units: ["Introduction to Forensic Accounting & Audit", "Fraud & Corruption Schemes", "Overview of the Legal & Justice System"] },
+                { name: "Module 2", units: ["Law Related to Fraud", "Principles of Law of Evidence & the Trial Process", "Planning & Conducting Formal Investigations"] },
+                { name: "Module 3", units: ["Fraud Prevention & Detection", "Fraud Risk Management", "Integrated Case Study & Workshop"] }
             ]
         },
         duration: "1 year",
@@ -56,9 +56,9 @@ export const courseData: Record<string, CourseDetail> = {
             "Any other qualification considered equivalent to the above"
         ],
         fees: [
-            { level: "FOUNDATION", duration: "3 Months", fees: "Ksh 34,000", perUnit: "Ksh 7,500" },
-            { level: "INTERMEDIATE", duration: "3 Months", fees: "Ksh 36,000", perUnit: "Ksh 8,000" },
-            { level: "ADVANCE", duration: "3 Months", fees: "Ksh 38,000", perUnit: "Ksh 9,000" }
+            { level: "Module 1", duration: "6 Months", fees: "Ksh 21,000", perUnit: "Ksh 6,000" },
+            { level: "Module 2", duration: "6 Months", fees: "Ksh 21,000", perUnit: "Ksh 6,000" },
+            { level: "Module 3", duration: "6 Months", fees: "Ksh 21,000", perUnit: "Ksh 6,000" }
         ]
     },
     "ccp": {
