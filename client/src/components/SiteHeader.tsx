@@ -157,7 +157,7 @@ export function SiteHeader() {
                 <Link
                   href="/"
                   className={cn(
-                    "text-[13px] font-medium transition-colors",
+                    "text-[14px] font-bold transition-colors",
                     scrolled
                       ? (location === "/" ? "text-[#FD002A]" : "text-[#05553F] hover:text-[#FD002A]")
                       : (location === "/" ? "text-[#D1D5DB]" : "text-white hover:text-[#D1D5DB]")
@@ -168,11 +168,11 @@ export function SiteHeader() {
                 <Link
                   href="/about"
                   className={cn(
-                    "text-[13px] font-medium transition-colors",
+                    "text-[14px] font-bold transition-colors",
                     scrolled
                       ? (location === "/about" ? "text-[#FD002A]" : "text-[#05553F] hover:text-[#FD002A]")
                       : (isHome
-                        ? (location === "/about" ? "text-[#D1D5DB]" : "text-white hover:text-[#D1D5DB]")
+                        ? "text-white hover:text-[#D1D5DB]"
                         : (location === "/about" ? "text-[#FD002A]" : "text-white hover:text-[#D1D5DB]"))
                   )}
                 >
@@ -185,7 +185,7 @@ export function SiteHeader() {
                     <NavigationMenuItem>
                       <NavigationMenuTrigger
                         className={cn(
-                          "h-auto px-3 py-2 text-[13px] font-medium transition-all bg-transparent border-none focus:bg-transparent data-[state=open]:!bg-transparent data-[state=open]:text-[#05553F] hover:bg-transparent",
+                          "h-auto px-3 py-2 text-[14px] font-bold transition-all bg-transparent border-none focus:bg-transparent data-[state=open]:!bg-transparent data-[state=open]:text-[#05553F] hover:bg-transparent",
                           scrolled
                             ? (isCoursesActive ? "text-[#FD002A]" : "text-[#05553F] hover:text-[#05553F]")
                             : (isHome
@@ -250,7 +250,7 @@ export function SiteHeader() {
                     <NavigationMenuItem>
                       <NavigationMenuTrigger
                         className={cn(
-                          "h-auto px-3 py-2 text-[13px] font-medium transition-all bg-transparent border-none focus:bg-transparent data-[state=open]:!bg-transparent data-[state=open]:text-[#05553F] hover:bg-transparent",
+                          "h-auto px-3 py-2 text-[14px] font-bold transition-all bg-transparent border-none focus:bg-transparent data-[state=open]:!bg-transparent data-[state=open]:text-[#05553F] hover:bg-transparent",
                           scrolled
                             ? (isTrainingsActive ? "text-[#FD002A]" : "text-[#05553F] hover:text-[#05553F]")
                             : (isHome
@@ -295,7 +295,7 @@ export function SiteHeader() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={cn(
-                        "text-[13px] font-medium transition-colors hover:text-[#05553F]",
+                        "text-[14px] font-bold transition-colors hover:text-[#05553F]",
                         scrolled
                           ? "text-[#05553F]"
                           : "text-white"
@@ -308,7 +308,7 @@ export function SiteHeader() {
                       key={item.label}
                       href={item.href}
                       className={cn(
-                        "text-[13px] font-medium transition-colors hover:text-[#05553F]",
+                        "text-[14px] font-bold transition-colors hover:text-[#05553F]",
                         scrolled
                           ? (location === item.href ? "text-[#FD002A]" : "text-[#05553F]")
                           : (location === item.href ? "text-[#FD002A]" : "text-white")
@@ -325,7 +325,7 @@ export function SiteHeader() {
                     <NavigationMenuItem>
                       <NavigationMenuTrigger
                         className={cn(
-                          "h-auto px-3 py-2 text-[13px] font-medium transition-all bg-transparent border-none focus:bg-transparent data-[state=open]:!bg-transparent data-[state=open]:text-[#05553F] hover:bg-transparent",
+                          "h-auto px-3 py-2 text-[14px] font-bold transition-all bg-transparent border-none focus:bg-transparent data-[state=open]:!bg-transparent data-[state=open]:text-[#05553F] hover:bg-transparent",
                           scrolled
                             ? "text-[#05553F] hover:text-[#05553F]"
                             : "text-white hover:text-[#05553F]"
@@ -363,10 +363,10 @@ export function SiteHeader() {
                 <Link
                   href="/contact"
                   className={cn(
-                    "text-[13px] font-medium transition-colors hover:text-[#05553F]",
+                    "text-[14px] font-bold transition-colors hover:text-[#05553F]",
                     scrolled
-                      ? (location === "/contact" ? "text-[#FD002A]" : "text-[#05553F]")
-                      : (location === "/contact" ? "text-[#FD002A]" : "text-white")
+                      ? ((location as string) === "/contact" ? "text-[#FD002A]" : "text-[#05553F]")
+                      : ((location as string) === "/contact" ? "text-[#FD002A]" : "text-white")
                   )}
                 >
                   Contact
@@ -377,7 +377,7 @@ export function SiteHeader() {
               <div className="flex items-center gap-4">
                 <div
                   className={cn(
-                    "hidden lg:flex items-center gap-2 text-[13px] font-medium transition-all cursor-pointer whitespace-nowrap px-4 py-2",
+                    "hidden lg:flex items-center gap-2 text-[14px] font-bold transition-all cursor-pointer whitespace-nowrap px-4 py-2",
                     scrolled
                       ? "text-[#05553F] hover:text-[#05553F]/80"
                       : (isHome ? "text-white hover:text-[#D1D5DB]" : "text-white hover:text-[#05553F]")

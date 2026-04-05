@@ -316,7 +316,7 @@ export class DatabaseStorage implements IStorage {
   async createTrainingProgram(
     input: InsertTrainingProgram,
   ): Promise<TrainingProgram> {
-    const [created] = await db
+    const [created] = await db!
       .insert(trainingPrograms)
       .values(input)
       .returning();

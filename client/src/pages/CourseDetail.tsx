@@ -84,7 +84,7 @@ export default function CourseDetail() {
                         {/* Section: About */}
                         <Reveal>
                             <section id="about">
-                                <h2 className="text-[17px] font-bold text-[#05553F] mb-3">About the Course</h2>
+                                <h2 className="text-xl font-medium text-[#05553F] mb-4">About the Course</h2>
                                 <div className="prose max-w-none text-gray-700 leading-relaxed text-sm">
                                     {course.aboutText}
                                 </div>
@@ -94,7 +94,7 @@ export default function CourseDetail() {
                         {/* Section: Who Can Study */}
                         <Reveal delayMs={100}>
                             <section id="study">
-                                <h2 className="text-[17px] font-bold text-[#05553F] mb-3">Who Can Study</h2>
+                                <h2 className="text-xl font-medium text-[#05553F] mb-4">Who Can Study</h2>
                                 <div className="prose max-w-none text-gray-700 leading-relaxed text-sm">
                                     {course.whoCanStudy}
                                 </div>
@@ -104,7 +104,7 @@ export default function CourseDetail() {
                         {/* Section: Mode of Study */}
                         <Reveal delayMs={200}>
                             <section id="mode">
-                                <h2 className="text-[17px] font-bold text-[#05553F] mb-4">Mode of Study</h2>
+                                <h2 className="text-xl font-medium text-[#05553F] mb-5">Mode of Study</h2>
                                 <div className="grid grid-cols-1 gap-4">
                                     {course.modeOfStudy.map((mode, i) => (
                                         <div key={i} className="flex items-center gap-4 group">
@@ -124,11 +124,11 @@ export default function CourseDetail() {
                         {/* Section: Curriculum */}
                         <Reveal delayMs={300}>
                             <section id="curriculum">
-                                <h2 className="text-[17px] font-bold text-[#05553F] mb-5">Curriculum</h2>
+                                <h2 className="text-xl font-medium text-[#05553F] mb-6">Curriculum</h2>
                                 {course.curriculum.pathway ? (
                                     <p className="text-gray-700 font-medium text-[16px] leading-relaxed italic">{course.curriculum.pathway}</p>
                                 ) : (
-                                    <Tabs defaultValue={(course.curriculum.levels || course.curriculum.parts || course.curriculum.modules)?.[0].name} className="w-full">
+                                    <Tabs key={course.slug} defaultValue={(course.curriculum.levels || course.curriculum.parts || course.curriculum.modules)?.[0].name} className="w-full">
                                         <TabsList className="w-full justify-start bg-transparent h-auto p-0 mb-8 border-none overflow-x-auto gap-2">
                                             {(course.curriculum.levels || course.curriculum.parts || course.curriculum.modules)?.map((level: any) => (
                                                 <TabsTrigger
@@ -144,12 +144,15 @@ export default function CourseDetail() {
                                         {(course.curriculum.levels || course.curriculum.parts || course.curriculum.modules)?.map((level: any) => (
                                             <TabsContent key={level.name} value={level.name} className="mt-0 outline-none">
                                                 <div className="flex flex-col gap-1">
-                                                    {(level.modules || level.units).map((m: string, mi: number) => (
-                                                        <div key={mi} className="flex items-center gap-3 py-2 border-b border-gray-50">
-                                                            <FileText className="h-4 w-4 text-[#05553F]/40 shrink-0" />
-                                                            <span className="text-[15px] text-gray-700 font-semibold">{m}</span>
-                                                        </div>
-                                                    ))}
+                                                    {(level.modules || level.units).map((m: string, mi: number) => {
+                                                        const isBullet = m.trim().startsWith('•');
+                                                        return (
+                                                            <div key={mi} className={cn("flex items-start gap-3 py-2.5 border-b border-gray-50 last:border-none", isBullet ? "pl-8 border-none py-1.5" : "")}>
+                                                                {!isBullet && <FileText className="h-[18px] w-[18px] text-[#05553F]/40 shrink-0 mt-0.5" />}
+                                                                <span className={cn("text-[15px] leading-relaxed", isBullet ? "text-gray-600 font-medium text-[14.5px]" : "text-gray-700 font-semibold")}>{m}</span>
+                                                            </div>
+                                                        );
+                                                    })}
                                                 </div>
                                             </TabsContent>
                                         ))}
@@ -162,7 +165,7 @@ export default function CourseDetail() {
                         {course.fees && (
                             <Reveal delayMs={400}>
                                 <section id="fees">
-                                    <h2 className="text-[17px] font-bold text-[#05553F] mb-4">Fees Structure</h2>
+                                    <h2 className="text-xl font-medium text-[#05553F] mb-5">Fees Structure</h2>
                                     <div className="overflow-x-auto w-full mb-8">
                                         <table className="w-full text-left border-collapse border border-gray-300 min-w-[600px]">
                                             <thead>

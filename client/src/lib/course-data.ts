@@ -97,9 +97,9 @@ export const courseData: Record<string, CourseDetail> = {
         ],
         curriculum: {
             levels: [
-                { name: "Foundation", modules: ["Financial Accounting", "Business Law"] },
-                { name: "Intermediate", modules: ["Quantitative Analysis"] },
-                { name: "Advanced", modules: ["Auditing and Assurance", "Management Accounting", "Financial Management"] }
+                { name: "Foundation Level", modules: ["Financial Accounting", "Communication Skills", "Introduction to Law & Governance", "Economics", "Quantitative Analysis", "Information Communication Technology"] },
+                { name: "Intermediate Level", modules: ["Company Law", "Financial Management", "Financial Reporting & Analysis", "Auditing & Assurance", "Management Accounting", "Public Finance & Taxation"] },
+                { name: "Advanced Level", modules: ["Leadership & Management", "Advanced Financial Reporting & Analysis", "Advanced Financial Management", "Specialisation papers (one to be selected, double specialization allowed)", "• Advanced Taxation", "• Advanced Auditing & Assurance", "• Advanced Management Accounting", "• Advanced Public Financial Management", "Business Data Analytics (Practical)"] }
             ]
         },
         duration: "1 year",
@@ -144,7 +144,10 @@ export const courseData: Record<string, CourseDetail> = {
             "Part Time: Evening Classes: 5:30pm to 9:45pm"
         ],
         curriculum: {
-            pathway: "The CISI qualification pathway is structured to support you at every stage of your career. From foundational courses to advanced qualifications, you can choose a learning path that suits your goals."
+            levels: [
+                { name: "Foundation Level", modules: ["Fundamentals of Financial Services", "International Introduction to Securities & Investment (Kenya)"] },
+                { name: "Qualifying Level", modules: ["International Certificate in Wealth Management & Investment Management"] }
+            ]
         },
         duration: "Varies by qualification",
         entryQualifications: ["Open to all"]
@@ -161,9 +164,9 @@ export const courseData: Record<string, CourseDetail> = {
         ],
         curriculum: {
             levels: [
-                { name: "Foundation", modules: ["Management Principles & Practice", "Communication Skills & Records Management"] },
-                { name: "Intermediate", modules: ["Introduction to Law & Governance", "Principles of Accounting & Taxation"] },
-                { name: "Advanced", modules: ["Human Resources Management", "Information Communication Technology"] }
+                { name: "Foundation Level", modules: ["Management Principles & Practice", "Communication Skills & Records Management", "Introduction to Law & Governance", "Principles of Accounting & Taxation", "Human Resources Management", "Information Communication Technology"] },
+                { name: "Intermediate Level", modules: ["Company Law", "Public Sector Governance, Policy and Administration", "Meetings: Compliance & Administration", "Financial Markets & Specialised Institutions", "Corporate Governance & Ethics", "Research, Consultancy & Advisory"] },
+                { name: "Advanced Level", modules: ["Strategic Management", "Finance for Decision Making", "Governance & Compliance Audit", "Boardroom Dynamics", "Research Project"] }
             ]
         },
         duration: "1 year",
@@ -184,9 +187,9 @@ export const courseData: Record<string, CourseDetail> = {
         ],
         curriculum: {
             levels: [
-                { name: "Foundation", modules: ["Quality Management Systems", "Communication & Customer Relations"] },
-                { name: "Intermediate", modules: ["Documentation & Records Management for Quality", "Introduction to Standardization"] },
-                { name: "Advanced", modules: ["Quality Planning, Risk & Opportunities Management", "Quantitative skills and Data analytics"] }
+                { name: "Foundation Level", modules: ["Quality Management Systems", "Communication & Customer Relations", "Documentation & Records Management for Quality", "Introduction to Standardization", "Quality Planning, Risk & Opportunities Management", "Quantitative skills and Data analytics"] },
+                { name: "Intermediate Level", modules: ["Management principles Leadership and ethics", "Quality Control, Assurance & Performance Management", "Management Systems Audits", "Innovation & Knowledge Management", "Project Management", "Research Methodology"] },
+                { name: "Advanced Level", modules: ["Strategy & Governance", "Quality Infrastructure & Legal Framework", "Enterprise Risk Management", "Quality Improvement & Excellence Models", "Research Project/ Workshop Case Presentation"] }
             ]
         },
         duration: "1 year",
@@ -250,9 +253,9 @@ export const courseData: Record<string, CourseDetail> = {
         ],
         curriculum: {
             parts: [
-                { name: "Part I", modules: ["Human Resource Management", "Business Law", "Accounting and Financial Management"] },
-                { name: "Part II", modules: ["Organizational Theory and Behaviour", "Employee Resourcing"] },
-                { name: "Part III", modules: ["HR Management Information Systems"] }
+                { name: "Part 1", modules: ["Human Resource Management", "Business Law", "Accounting and Financial Management", "Organizational Theory and Behaviour", "Employee Resourcing", "HR Management Information Systems"] },
+                { name: "Part 2", modules: ["Compensation & Reward Management", "Employee Relations & Labour Laws", "Human Resource Development", "Performance Management and productivity", "Coaching, Mentoring and Counseling", "Research Methods for HR Practitioners"] },
+                { name: "Part 3", modules: ["Organizational Development and Transformation", "Strategic Management for HR Practitioners", "HR Accounting, Metrics and Analytics", "Human Resource Consultancy and Advisory", "Human Resource Audit", "Strategic Leadership, Ethics & Governance", "Industry-based Project"] }
             ]
         },
         assessment: "The course will be assessed at two levels: internally and externally. Internal assessment is continuous and students are required to maintain a portfolio of evidence of their achievements. External assessment on the other hand, is the responsibility of HRMPEB.",
